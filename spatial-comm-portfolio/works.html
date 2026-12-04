@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Works · Nicole Botha</title>
+  <meta
+    name="description"
+    content="Selected Spatial & Communication Design projects by Nicole Botha."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/styles.css?v=35">
+  <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
+</head>
+<body data-page="works">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="room-curtain" id="room-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-kicker" id="curtain-kicker">ROOM 01</span>
+      <span class="curtain-title" id="curtain-title">Selected Works</span>
+    </div>
+  </div>
+
+  <aside class="elevation-ruler" id="elevation-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-needle" id="ruler-needle"></div>
+    </div>
+    <span class="ruler-readout" id="ruler-readout">EL. 0.00M</span>
+  </aside>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" data-room="00 / Prologue" data-bind="designer.name">Maren Vale</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="works.html" aria-current="page" data-room="01 / Selected Works">Works</a>
+        <a href="practice.html" data-room="02 / Dual Practice">Practice</a>
+        <a href="contact.html" data-room="03 / Contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow hero-enter" style="--d: 40ms;">01 / Selected Works</p>
+        <div class="works-head">
+          <div>
+            <h1 class="page-title">
+              <span class="line-mask"><span class="line-inner" style="--d: 100ms;">Archive</span></span>
+            </h1>
+            <p class="page-lead hero-enter" style="--d: 180ms;">
+              Eight projects spanning spatial architecture, sustainable housing, exhibition design, branding, packaging, and custom typography.
+            </p>
+          </div>
+
+          <div class="works-controls hero-enter" style="--d: 220ms;">
+            <div class="filter-bar" role="tablist" aria-label="Filter works by discipline">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+                All <span class="tab-count" id="count-all">08</span>
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="spatial">
+                Spatial &amp; Interior <span class="tab-count" id="count-spatial">04</span>
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="communication">
+                Communication &amp; Brand <span class="tab-count" id="count-communication">04</span>
+              </button>
+              <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+            </div>
+
+            <div class="view-switch" role="group" aria-label="Archive layout mode">
+              <button type="button" class="view-btn is-active" data-view-mode="gallery">Gallery</button>
+              <button type="button" class="view-btn" data-view-mode="index">Index</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section works-gallery-section">
+      <div class="container">
+        <div class="works-grid" id="works-grid">
+          <!-- Rendered by js/main.js?v=35 -->
+        </div>
+
+        <div class="next-room-bar reveal">
+          <span class="mono-label">NEXT</span>
+          <a href="practice.html" class="next-room-link" data-room="02 / Dual Practice">
+            Inside the Double-Major Process →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Cursor-Tracked Preview for Index Mode -->
+  <div class="index-float-preview" id="index-float-preview" aria-hidden="true">
+    <img id="index-float-img" src="" alt="">
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-bind="designer.name">Maren Vale</span>
+      <span class="mono-label">Spatial &amp; Interior Design × Communication Design</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Folio Reader -->
+  <div
+    class="folio-backdrop"
+    id="folio-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="folio-title"
+    hidden
+  >
+    <aside class="folio-drawer" id="folio-drawer">
+      <div class="folio-header">
+        <span class="mono-label" id="folio-meta">01 · Melbourne · 2026</span>
+        <button type="button" class="folio-close" id="folio-close" aria-label="Close case study">
+          Close ×
+        </button>
+      </div>
+
+      <div class="folio-body" id="folio-body">
+        <div class="folio-title-block">
+          <h2 id="folio-title"></h2>
+          <p class="folio-discipline" id="folio-discipline"></p>
+        </div>
+
+        <figure class="folio-figure" id="folio-figure">
+          <img id="folio-img" src="" alt="">
+          <div class="folio-thumbs" id="folio-thumbs" role="group" aria-label="Project gallery views"></div>
+        </figure>
+
+        <dl class="folio-facts" id="folio-facts"></dl>
+
+        <div class="perspective-bar" role="tablist" aria-label="Case study perspective">
+          <button type="button" class="persp-tab is-active" role="tab" aria-selected="true" data-view="spatial">
+            Spatial Form
+          </button>
+          <button type="button" class="persp-tab" role="tab" aria-selected="false" data-view="communication">
+            Communication System
+          </button>
+          <button type="button" class="persp-tab" role="tab" aria-selected="false" data-view="synthesis">
+            Double-Major Synthesis
+          </button>
+        </div>
+
+        <div class="folio-panel" id="folio-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="folio-footer">
+        <button type="button" class="folio-step" id="folio-prev">← Previous</button>
+        <button type="button" class="folio-step" id="folio-next">Next →</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/portfolio-data.js?v=35" defer></script>
+  <script src="js/main.js?v=35" defer></script>
+</body>
+</html>

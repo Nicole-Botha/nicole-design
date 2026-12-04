@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual Practice · Nicole Botha</title>
+  <meta
+    name="description"
+    content="Nicole Botha's double major approach to Spatial & Interior Design and Communication Design at AUT."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/styles.css?v=35">
+  <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
+</head>
+<body data-page="practice">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="room-curtain" id="room-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-kicker" id="curtain-kicker">ROOM 02</span>
+      <span class="curtain-title" id="curtain-title">Dual Practice</span>
+    </div>
+  </div>
+
+  <aside class="elevation-ruler" id="elevation-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-needle" id="ruler-needle"></div>
+    </div>
+    <span class="ruler-readout" id="ruler-readout">EL. 0.00M</span>
+  </aside>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" data-room="00 / Prologue" data-bind="designer.name">Maren Vale</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="works.html" data-room="01 / Selected Works">Works</a>
+        <a href="practice.html" aria-current="page" data-room="02 / Dual Practice">Practice</a>
+        <a href="contact.html" data-room="03 / Contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container practice-hero-grid">
+        <div>
+          <p class="eyebrow hero-enter" style="--d: 40ms;">Practice</p>
+          <h1 class="page-title">
+            <span class="line-mask"><span class="line-inner" style="--d: 100ms;">Two majors.</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d: 180ms;">One parallel process.</span></span>
+          </h1>
+          <p class="page-lead hero-enter" style="--d: 260ms;" data-bind="practice.lead"></p>
+        </div>
+
+        <figure class="practice-figure">
+          <div class="image-frame clip-reveal">
+            <img
+              id="practice-img"
+              src="assets/images/studio-practice.jpg"
+              alt="Studio workbench pairing stone, timber, plaster, brass scale ruler, and typography specimen sheets"
+              width="1200"
+              height="900"
+            >
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="section about-section">
+      <div class="container about-grid reveal">
+        <figure class="about-portrait">
+          <div class="image-frame clip-reveal">
+            <img
+              src="assets/images/nicole/nicole-portrait.jpg"
+              alt="Portrait of Nicole Botha"
+              width="956"
+              height="999"
+            >
+          </div>
+        </figure>
+
+        <div class="about-copy">
+          <span class="mono-label">About Me</span>
+          <h2 class="about-heading" data-bind="practice.about.heading">Nicole Botha</h2>
+          <p class="about-bio" data-bind="practice.about.bio"></p>
+          <p class="about-note" data-bind="practice.about.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Contrast Split Stage (hidden for now)
+    <section class="section process-section">
+      <div class="container">
+        <div class="process-head reveal">
+          <span class="mono-label">PARALLEL WORKFLOW</span>
+          <div class="process-tabs" id="process-tabs" role="tablist" aria-label="Project process stages">
+          </div>
+        </div>
+
+        <div class="process-stage reveal" id="process-stage" aria-live="polite">
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- Academic Foundation & Capabilities -->
+    <section class="section ledger-section">
+      <div class="container">
+        <div class="ledger-grid reveal">
+          <div class="ledger-col">
+            <span class="mono-label">Graduate</span>
+            <h2 class="ledger-heading" data-bind="practice.education.degree"></h2>
+            <p class="ledger-emphasis" data-bind="practice.education.majors"></p>
+            <p class="ledger-meta" data-bind="practice.education.institution"></p>
+            <p class="ledger-thesis">
+              Design Philosophy: <em data-bind="practice.education.thesisTitle"></em>
+            </p>
+          </div>
+
+          <div class="ledger-col">
+            <span class="mono-label">Spatial &amp; Interior</span>
+            <ul class="plain-list" id="spatial-skills"></ul>
+          </div>
+
+          <div class="ledger-col">
+            <span class="mono-label">Communication Design</span>
+            <ul class="plain-list" id="comm-skills"></ul>
+          </div>
+        </div>
+
+        <div class="ledger-extras reveal">
+          <div class="ledger-col">
+            <span class="mono-label">Achievements</span>
+            <ul class="plain-list" id="practice-achievements"></ul>
+          </div>
+          <div class="ledger-col">
+            <span class="mono-label">Clubs &amp; Involvement</span>
+            <ul class="plain-list" id="practice-involvement"></ul>
+          </div>
+        </div>
+
+        <div class="next-room-bar reveal">
+          <span class="mono-label">NEXT</span>
+          <a href="contact.html" class="next-room-link" data-room="03 / Contact">
+            Start a Conversation →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-bind="designer.name">Maren Vale</span>
+      <span class="mono-label">Spatial &amp; Interior Design × Communication Design</span>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-data.js?v=35" defer></script>
+  <script src="js/main.js?v=35" defer></script>
+</body>
+</html>

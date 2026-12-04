@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicole Botha · Spatial &amp; Communication Design</title>
+  <meta
+    name="description"
+    content="Nicole Botha · Communication & Spatial Design portfolio. AUT student passionate about design details."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/styles.css?v=35">
+  <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Architectural Doorway Transition Curtain -->
+  <div class="room-curtain" id="room-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-kicker" id="curtain-kicker">THRESHOLD</span>
+      <span class="curtain-title" id="curtain-title">Prologue</span>
+    </div>
+  </div>
+
+  <!-- Margin Elevation Ruler -->
+  <aside class="elevation-ruler" id="elevation-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-needle" id="ruler-needle"></div>
+    </div>
+    <span class="ruler-readout" id="ruler-readout">EL. 0.00M</span>
+  </aside>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-current="page" data-room="00 / Prologue" data-bind="designer.name">Maren Vale</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="works.html" data-room="01 / Selected Works">Works</a>
+        <a href="practice.html" data-room="02 / Dual Practice">Practice</a>
+        <a href="contact.html" data-room="03 / Contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Kinetic Prologue -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" id="hero-copy">
+          <p class="eyebrow hero-enter" style="--d: 60ms;" data-bind="designer.credentialLine">
+            Spatial &amp; Interior Design · Double Major in Communication Design
+          </p>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner" style="--d: 120ms;">Small details.</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d: 210ms;">Meaningful spaces.</span></span>
+          </h1>
+          <p class="hero-lead hero-enter" style="--d: 310ms;" data-bind="designer.heroLead"></p>
+          <div class="hero-enter" style="--d: 390ms;">
+            <a href="works.html" class="hero-action" data-room="01 / Selected Works">
+              <span>Explore Selected Works</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure" id="hero-figure">
+          <div class="image-frame clip-reveal" id="hero-clip">
+            <img
+              id="hero-img"
+              src="assets/images/hero-threshold.jpg"
+              alt="Sunlit contemporary gallery threshold"
+              width="1400"
+              height="933"
+            >
+          </div>
+          <figcaption class="plate-caption hero-enter" style="--d: 360ms;" data-bind="designer.heroPlate.caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Story Through Work -->
+    <section class="section story-section">
+      <div class="container">
+        <div class="story-head reveal">
+          <span class="mono-label">A STORY THROUGH WORK</span>
+          <h2 class="section-title">Three thresholds where space and visual language converge.</h2>
+        </div>
+
+        <div class="story-sequence" id="home-story-beats">
+          <!-- Rendered by js/main.js?v=35 -->
+        </div>
+
+        <div class="next-room-bar reveal">
+          <span class="mono-label">FULL ARCHIVE</span>
+          <a href="works.html" class="next-room-link" data-room="01 / Selected Works">
+            Explore Projects →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-bind="designer.name">Maren Vale</span>
+      <span class="mono-label">Spatial &amp; Interior Design × Communication Design</span>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-data.js?v=35" defer></script>
+  <script src="js/main.js?v=35" defer></script>
+</body>
+</html>

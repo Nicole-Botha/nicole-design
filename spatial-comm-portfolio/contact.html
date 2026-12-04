@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Nicole Botha</title>
+  <meta
+    name="description"
+    content="Contact Nicole Botha for Spatial & Communication Design collaborations across Ruakākā and Auckland."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/styles.css?v=35">
+  <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="room-curtain" id="room-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-kicker" id="curtain-kicker">ROOM 03</span>
+      <span class="curtain-title" id="curtain-title">Contact</span>
+    </div>
+  </div>
+
+  <aside class="elevation-ruler" id="elevation-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-needle" id="ruler-needle"></div>
+    </div>
+    <span class="ruler-readout" id="ruler-readout">EL. 0.00M</span>
+  </aside>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" data-room="00 / Prologue" data-bind="designer.name">Maren Vale</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="works.html" data-room="01 / Selected Works">Works</a>
+        <a href="practice.html" data-room="02 / Dual Practice">Practice</a>
+        <a href="contact.html" aria-current="page" data-room="03 / Contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow hero-enter" style="--d: 40ms;">Contact</p>
+        <h1 class="page-title hero-enter" style="--d: 110ms;">Let’s collaborate.</h1>
+      </div>
+    </section>
+
+    <section class="section contact-room-section">
+      <div class="container contact-room-grid">
+        <div class="scope-composer">
+          <span class="mono-label">SELECT COLLABORATION FOCUS</span>
+          <div class="scope-tabs" id="scope-tabs" role="tablist" aria-label="Select project discipline">
+            <!-- Populated by js/main.js?v=35 -->
+          </div>
+
+          <div class="scope-response" id="scope-response" aria-live="polite">
+            <p class="scope-note" id="scope-note"></p>
+            <div class="scope-brief-field">
+              <label for="scope-custom-note" class="mono-label">ADD OPTIONAL CONTEXT TO DRAFT (LOCATION / TIMELINE)</label>
+              <input
+                type="text"
+                id="scope-custom-note"
+                class="scope-input"
+                placeholder="e.g. Auckland exhibition space or brand identity collaboration"
+              >
+            </div>
+            <div class="scope-actions">
+              <a href="mailto:nicolebotha790@gmail.com" class="hero-action" id="tailored-mailto">
+                <span id="tailored-mailto-label">Draft Email for This Scope</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="mono-label accent-text" id="draft-status"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="receipt-card reveal" style="--reveal-delay: 80ms;" aria-label="Designer contact receipt">
+          <div class="receipt-header">Designer</div>
+          <div class="receipt-stars" aria-hidden="true">* * * * * * * * * * * * * * * * * *</div>
+
+          <div class="receipt-section-title">Disciplines</div>
+          <ul class="receipt-disciplines" id="receipt-disciplines">
+            <li class="receipt-disc is-highlighted" data-disc="spatial">Spatial</li>
+            <li class="receipt-disc is-highlighted" data-disc="graphics">Graphics</li>
+            <li class="receipt-disc is-highlighted" data-disc="communication">Communication</li>
+          </ul>
+
+          <div class="receipt-stars" aria-hidden="true">* * * * * * * * * * * * * * * * * *</div>
+
+          <div class="receipt-bottom">
+            <div class="receipt-contact-info">
+              <div class="receipt-section-title">Contact</div>
+              <a href="mailto:nicolebotha790@gmail.com" class="receipt-line email-link" data-bind="designer.email">
+                NICOLEBOTHA790@GMAIL.COM
+              </a>
+              <a href="tel:0224722479" class="receipt-line phone-link" data-bind="designer.phone">
+                0224722479
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nicolebotha-design"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="receipt-line"
+              >
+                LINKEDIN.COM/IN/NICOLEBOTHA-DESIGN
+              </a>
+              <div class="receipt-copy-row">
+                <button type="button" class="copy-btn" id="copy-email-btn">Copy Email</button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <a
+              href="https://www.linkedin.com/in/nicolebotha-design"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="receipt-qr"
+              aria-label="LinkedIn QR Code for Nicole Botha"
+              title="Open Nicole Botha LinkedIn"
+            >
+              <svg viewBox="0 0 33 33" width="104" height="104" shape-rendering="geometricPrecision" aria-hidden="true">
+                <rect width="33" height="33" rx="2.5" fill="#FFFFFF" />
+                <rect x="2.5" y="2.5" width="6" height="6" rx="1.6" fill="none" stroke="#193A2B" stroke-width="1" />
+                <rect x="4" y="4" width="3" height="3" rx="0.9" fill="#193A2B" />
+                <rect x="24.5" y="2.5" width="6" height="6" rx="1.6" fill="none" stroke="#193A2B" stroke-width="1" />
+                <rect x="26" y="4" width="3" height="3" rx="0.9" fill="#193A2B" />
+                <rect x="2.5" y="24.5" width="6" height="6" rx="1.6" fill="none" stroke="#193A2B" stroke-width="1" />
+                <rect x="4" y="26" width="3" height="3" rx="0.9" fill="#193A2B" />
+                <g fill="#193A2B">
+                  <circle cx="12.50" cy="2.50" r="0.41" />
+                  <circle cx="14.50" cy="2.50" r="0.41" />
+                  <circle cx="16.50" cy="2.50" r="0.41" />
+                  <circle cx="18.50" cy="2.50" r="0.41" />
+                  <circle cx="19.50" cy="2.50" r="0.41" />
+                  <circle cx="20.50" cy="2.50" r="0.41" />
+                  <circle cx="21.50" cy="2.50" r="0.41" />
+                  <circle cx="22.50" cy="2.50" r="0.41" />
+                  <circle cx="10.50" cy="3.50" r="0.41" />
+                  <circle cx="12.50" cy="3.50" r="0.41" />
+                  <circle cx="16.50" cy="3.50" r="0.41" />
+                  <circle cx="17.50" cy="3.50" r="0.41" />
+                  <circle cx="18.50" cy="3.50" r="0.41" />
+                  <circle cx="19.50" cy="3.50" r="0.41" />
+                  <circle cx="22.50" cy="3.50" r="0.41" />
+                  <circle cx="14.50" cy="4.50" r="0.41" />
+                  <circle cx="18.50" cy="4.50" r="0.41" />
+                  <circle cx="21.50" cy="4.50" r="0.41" />
+                  <circle cx="10.50" cy="5.50" r="0.41" />
+                  <circle cx="11.50" cy="5.50" r="0.41" />
+                  <circle cx="12.50" cy="5.50" r="0.41" />
+                  <circle cx="14.50" cy="5.50" r="0.41" />
+                  <circle cx="15.50" cy="5.50" r="0.41" />
+                  <circle cx="16.50" cy="5.50" r="0.41" />
+                  <circle cx="19.50" cy="5.50" r="0.41" />
+                  <circle cx="11.50" cy="6.50" r="0.41" />
+                  <circle cx="15.50" cy="6.50" r="0.41" />
+                  <circle cx="18.50" cy="6.50" r="0.41" />
+                  <circle cx="19.50" cy="6.50" r="0.41" />
+                  <circle cx="20.50" cy="6.50" r="0.41" />
+                  <circle cx="21.50" cy="6.50" r="0.41" />
+                  <circle cx="22.50" cy="6.50" r="0.41" />
+                  <circle cx="10.50" cy="7.50" r="0.41" />
+                  <circle cx="11.50" cy="7.50" r="0.41" />
+                  <circle cx="13.50" cy="7.50" r="0.41" />
+                  <circle cx="14.50" cy="7.50" r="0.41" />
+                  <circle cx="17.50" cy="7.50" r="0.41" />
+                  <circle cx="10.50" cy="8.50" r="0.41" />
+                  <circle cx="12.50" cy="8.50" r="0.41" />
+                  <circle cx="14.50" cy="8.50" r="0.41" />
+                  <circle cx="16.50" cy="8.50" r="0.41" />
+                  <circle cx="18.50" cy="8.50" r="0.41" />
+                  <circle cx="20.50" cy="8.50" r="0.41" />
+                  <circle cx="22.50" cy="8.50" r="0.41" />
+                  <circle cx="11.50" cy="9.50" r="0.41" />
+                  <circle cx="12.50" cy="9.50" r="0.41" />
+                  <circle cx="13.50" cy="9.50" r="0.41" />
+                  <circle cx="21.50" cy="9.50" r="0.41" />
+                  <circle cx="22.50" cy="9.50" r="0.41" />
+                  <circle cx="2.50" cy="10.50" r="0.41" />
+                  <circle cx="3.50" cy="10.50" r="0.41" />
+                  <circle cx="4.50" cy="10.50" r="0.41" />
+                  <circle cx="5.50" cy="10.50" r="0.41" />
+                  <circle cx="6.50" cy="10.50" r="0.41" />
+                  <circle cx="8.50" cy="10.50" r="0.41" />
+                  <circle cx="9.50" cy="10.50" r="0.41" />
+                  <circle cx="10.50" cy="10.50" r="0.41" />
+                  <circle cx="11.50" cy="10.50" r="0.41" />
+                  <circle cx="13.50" cy="10.50" r="0.41" />
+                  <circle cx="15.50" cy="10.50" r="0.41" />
+                  <circle cx="16.50" cy="10.50" r="0.41" />
+                  <circle cx="17.50" cy="10.50" r="0.41" />
+                  <circle cx="19.50" cy="10.50" r="0.41" />
+                  <circle cx="20.50" cy="10.50" r="0.41" />
+                  <circle cx="21.50" cy="10.50" r="0.41" />
+                  <circle cx="23.50" cy="10.50" r="0.41" />
+                  <circle cx="25.50" cy="10.50" r="0.41" />
+                  <circle cx="27.50" cy="10.50" r="0.41" />
+                  <circle cx="29.50" cy="10.50" r="0.41" />
+                  <circle cx="2.50" cy="11.50" r="0.41" />
+                  <circle cx="3.50" cy="11.50" r="0.41" />
+                  <circle cx="4.50" cy="11.50" r="0.41" />
+                  <circle cx="7.50" cy="11.50" r="0.41" />
+                  <circle cx="9.50" cy="11.50" r="0.41" />
+                  <circle cx="12.50" cy="11.50" r="0.41" />
+                  <circle cx="14.50" cy="11.50" r="0.41" />
+                  <circle cx="18.50" cy="11.50" r="0.41" />
+                  <circle cx="19.50" cy="11.50" r="0.41" />
+                  <circle cx="20.50" cy="11.50" r="0.41" />
+                  <circle cx="21.50" cy="11.50" r="0.41" />
+                  <circle cx="23.50" cy="11.50" r="0.41" />
+                  <circle cx="24.50" cy="11.50" r="0.41" />
+                  <circle cx="25.50" cy="11.50" r="0.41" />
+                  <circle cx="26.50" cy="11.50" r="0.41" />
+                  <circle cx="30.50" cy="11.50" r="0.41" />
+                  <circle cx="4.50" cy="12.50" r="0.41" />
+                  <circle cx="6.50" cy="12.50" r="0.41" />
+                  <circle cx="8.50" cy="12.50" r="0.41" />
+                  <circle cx="12.50" cy="12.50" r="0.41" />
+                  <circle cx="17.50" cy="12.50" r="0.41" />
+                  <circle cx="18.50" cy="12.50" r="0.41" />
+                  <circle cx="19.50" cy="12.50" r="0.41" />
+                  <circle cx="24.50" cy="12.50" r="0.41" />
+                  <circle cx="2.50" cy="13.50" r="0.41" />
+                  <circle cx="3.50" cy="13.50" r="0.41" />
+                  <circle cx="5.50" cy="13.50" r="0.41" />
+                  <circle cx="6.50" cy="13.50" r="0.41" />
+                  <circle cx="9.50" cy="13.50" r="0.41" />
+                  <circle cx="14.50" cy="13.50" r="0.41" />
+                  <circle cx="16.50" cy="13.50" r="0.41" />
+                  <circle cx="17.50" cy="13.50" r="0.41" />
+                  <circle cx="18.50" cy="13.50" r="0.41" />
+                  <circle cx="21.50" cy="13.50" r="0.41" />
+                  <circle cx="22.50" cy="13.50" r="0.41" />
+                  <circle cx="23.50" cy="13.50" r="0.41" />
+                  <circle cx="25.50" cy="13.50" r="0.41" />
+                  <circle cx="27.50" cy="13.50" r="0.41" />
+                  <circle cx="29.50" cy="13.50" r="0.41" />
+                  <circle cx="4.50" cy="14.50" r="0.41" />
+                  <circle cx="8.50" cy="14.50" r="0.41" />
+                  <circle cx="9.50" cy="14.50" r="0.41" />
+                  <circle cx="11.50" cy="14.50" r="0.41" />
+                  <circle cx="12.50" cy="14.50" r="0.41" />
+                  <circle cx="14.50" cy="14.50" r="0.41" />
+                  <circle cx="15.50" cy="14.50" r="0.41" />
+                  <circle cx="17.50" cy="14.50" r="0.41" />
+                  <circle cx="19.50" cy="14.50" r="0.41" />
+                  <circle cx="21.50" cy="14.50" r="0.41" />
+                  <circle cx="27.50" cy="14.50" r="0.41" />
+                  <circle cx="28.50" cy="14.50" r="0.41" />
+                  <circle cx="2.50" cy="15.50" r="0.41" />
+                  <circle cx="3.50" cy="15.50" r="0.41" />
+                  <circle cx="6.50" cy="15.50" r="0.41" />
+                  <circle cx="7.50" cy="15.50" r="0.41" />
+                  <circle cx="11.50" cy="15.50" r="0.41" />
+                  <circle cx="15.50" cy="15.50" r="0.41" />
+                  <circle cx="18.50" cy="15.50" r="0.41" />
+                  <circle cx="19.50" cy="15.50" r="0.41" />
+                  <circle cx="20.50" cy="15.50" r="0.41" />
+                  <circle cx="21.50" cy="15.50" r="0.41" />
+                  <circle cx="22.50" cy="15.50" r="0.41" />
+                  <circle cx="23.50" cy="15.50" r="0.41" />
+                  <circle cx="24.50" cy="15.50" r="0.41" />
+                  <circle cx="26.50" cy="15.50" r="0.41" />
+                  <circle cx="30.50" cy="15.50" r="0.41" />
+                  <circle cx="2.50" cy="16.50" r="0.41" />
+                  <circle cx="6.50" cy="16.50" r="0.41" />
+                  <circle cx="8.50" cy="16.50" r="0.41" />
+                  <circle cx="13.50" cy="16.50" r="0.41" />
+                  <circle cx="14.50" cy="16.50" r="0.41" />
+                  <circle cx="16.50" cy="16.50" r="0.41" />
+                  <circle cx="17.50" cy="16.50" r="0.41" />
+                  <circle cx="20.50" cy="16.50" r="0.41" />
+                  <circle cx="22.50" cy="16.50" r="0.41" />
+                  <circle cx="23.50" cy="16.50" r="0.41" />
+                  <circle cx="24.50" cy="16.50" r="0.41" />
+                  <circle cx="25.50" cy="16.50" r="0.41" />
+                  <circle cx="27.50" cy="16.50" r="0.41" />
+                  <circle cx="28.50" cy="16.50" r="0.41" />
+                  <circle cx="3.50" cy="17.50" r="0.41" />
+                  <circle cx="6.50" cy="17.50" r="0.41" />
+                  <circle cx="13.50" cy="17.50" r="0.41" />
+                  <circle cx="16.50" cy="17.50" r="0.41" />
+                  <circle cx="17.50" cy="17.50" r="0.41" />
+                  <circle cx="18.50" cy="17.50" r="0.41" />
+                  <circle cx="25.50" cy="17.50" r="0.41" />
+                  <circle cx="26.50" cy="17.50" r="0.41" />
+                  <circle cx="29.50" cy="17.50" r="0.41" />
+                  <circle cx="7.50" cy="18.50" r="0.41" />
+                  <circle cx="8.50" cy="18.50" r="0.41" />
+                  <circle cx="9.50" cy="18.50" r="0.41" />
+                  <circle cx="11.50" cy="18.50" r="0.41" />
+                  <circle cx="12.50" cy="18.50" r="0.41" />
+                  <circle cx="13.50" cy="18.50" r="0.41" />
+                  <circle cx="14.50" cy="18.50" r="0.41" />
+                  <circle cx="15.50" cy="18.50" r="0.41" />
+                  <circle cx="16.50" cy="18.50" r="0.41" />
+                  <circle cx="19.50" cy="18.50" r="0.41" />
+                  <circle cx="21.50" cy="18.50" r="0.41" />
+                  <circle cx="25.50" cy="18.50" r="0.41" />
+                  <circle cx="27.50" cy="18.50" r="0.41" />
+                  <circle cx="28.50" cy="18.50" r="0.41" />
+                  <circle cx="2.50" cy="19.50" r="0.41" />
+                  <circle cx="4.50" cy="19.50" r="0.41" />
+                  <circle cx="5.50" cy="19.50" r="0.41" />
+                  <circle cx="6.50" cy="19.50" r="0.41" />
+                  <circle cx="7.50" cy="19.50" r="0.41" />
+                  <circle cx="11.50" cy="19.50" r="0.41" />
+                  <circle cx="12.50" cy="19.50" r="0.41" />
+                  <circle cx="14.50" cy="19.50" r="0.41" />
+                  <circle cx="18.50" cy="19.50" r="0.41" />
+                  <circle cx="19.50" cy="19.50" r="0.41" />
+                  <circle cx="20.50" cy="19.50" r="0.41" />
+                  <circle cx="21.50" cy="19.50" r="0.41" />
+                  <circle cx="22.50" cy="19.50" r="0.41" />
+                  <circle cx="23.50" cy="19.50" r="0.41" />
+                  <circle cx="24.50" cy="19.50" r="0.41" />
+                  <circle cx="25.50" cy="19.50" r="0.41" />
+                  <circle cx="26.50" cy="19.50" r="0.41" />
+                  <circle cx="28.50" cy="19.50" r="0.41" />
+                  <circle cx="30.50" cy="19.50" r="0.41" />
+                  <circle cx="2.50" cy="20.50" r="0.41" />
+                  <circle cx="4.50" cy="20.50" r="0.41" />
+                  <circle cx="6.50" cy="20.50" r="0.41" />
+                  <circle cx="7.50" cy="20.50" r="0.41" />
+                  <circle cx="8.50" cy="20.50" r="0.41" />
+                  <circle cx="12.50" cy="20.50" r="0.41" />
+                  <circle cx="14.50" cy="20.50" r="0.41" />
+                  <circle cx="16.50" cy="20.50" r="0.41" />
+                  <circle cx="17.50" cy="20.50" r="0.41" />
+                  <circle cx="18.50" cy="20.50" r="0.41" />
+                  <circle cx="19.50" cy="20.50" r="0.41" />
+                  <circle cx="24.50" cy="20.50" r="0.41" />
+                  <circle cx="25.50" cy="20.50" r="0.41" />
+                  <circle cx="28.50" cy="20.50" r="0.41" />
+                  <circle cx="2.50" cy="21.50" r="0.41" />
+                  <circle cx="4.50" cy="21.50" r="0.41" />
+                  <circle cx="5.50" cy="21.50" r="0.41" />
+                  <circle cx="6.50" cy="21.50" r="0.41" />
+                  <circle cx="10.50" cy="21.50" r="0.41" />
+                  <circle cx="11.50" cy="21.50" r="0.41" />
+                  <circle cx="12.50" cy="21.50" r="0.41" />
+                  <circle cx="13.50" cy="21.50" r="0.41" />
+                  <circle cx="18.50" cy="21.50" r="0.41" />
+                  <circle cx="20.50" cy="21.50" r="0.41" />
+                  <circle cx="22.50" cy="21.50" r="0.41" />
+                  <circle cx="23.50" cy="21.50" r="0.41" />
+                  <circle cx="24.50" cy="21.50" r="0.41" />
+                  <circle cx="25.50" cy="21.50" r="0.41" />
+                  <circle cx="26.50" cy="21.50" r="0.41" />
+                  <circle cx="29.50" cy="21.50" r="0.41" />
+                  <circle cx="2.50" cy="22.50" r="0.41" />
+                  <circle cx="6.50" cy="22.50" r="0.41" />
+                  <circle cx="7.50" cy="22.50" r="0.41" />
+                  <circle cx="8.50" cy="22.50" r="0.41" />
+                  <circle cx="11.50" cy="22.50" r="0.41" />
+                  <circle cx="13.50" cy="22.50" r="0.41" />
+                  <circle cx="14.50" cy="22.50" r="0.41" />
+                  <circle cx="15.50" cy="22.50" r="0.41" />
+                  <circle cx="16.50" cy="22.50" r="0.41" />
+                  <circle cx="19.50" cy="22.50" r="0.41" />
+                  <circle cx="20.50" cy="22.50" r="0.41" />
+                  <circle cx="22.50" cy="22.50" r="0.41" />
+                  <circle cx="23.50" cy="22.50" r="0.41" />
+                  <circle cx="24.50" cy="22.50" r="0.41" />
+                  <circle cx="25.50" cy="22.50" r="0.41" />
+                  <circle cx="26.50" cy="22.50" r="0.41" />
+                  <circle cx="28.50" cy="22.50" r="0.41" />
+                  <circle cx="29.50" cy="22.50" r="0.41" />
+                  <circle cx="30.50" cy="22.50" r="0.41" />
+                  <circle cx="10.50" cy="23.50" r="0.41" />
+                  <circle cx="11.50" cy="23.50" r="0.41" />
+                  <circle cx="12.50" cy="23.50" r="0.41" />
+                  <circle cx="13.50" cy="23.50" r="0.41" />
+                  <circle cx="18.50" cy="23.50" r="0.41" />
+                  <circle cx="19.50" cy="23.50" r="0.41" />
+                  <circle cx="20.50" cy="23.50" r="0.41" />
+                  <circle cx="22.50" cy="23.50" r="0.41" />
+                  <circle cx="26.50" cy="23.50" r="0.41" />
+                  <circle cx="27.50" cy="23.50" r="0.41" />
+                  <circle cx="28.50" cy="23.50" r="0.41" />
+                  <circle cx="29.50" cy="23.50" r="0.41" />
+                  <circle cx="30.50" cy="23.50" r="0.41" />
+                  <circle cx="10.50" cy="24.50" r="0.41" />
+                  <circle cx="11.50" cy="24.50" r="0.41" />
+                  <circle cx="12.50" cy="24.50" r="0.41" />
+                  <circle cx="16.50" cy="24.50" r="0.41" />
+                  <circle cx="17.50" cy="24.50" r="0.41" />
+                  <circle cx="18.50" cy="24.50" r="0.41" />
+                  <circle cx="19.50" cy="24.50" r="0.41" />
+                  <circle cx="21.50" cy="24.50" r="0.41" />
+                  <circle cx="22.50" cy="24.50" r="0.41" />
+                  <circle cx="24.50" cy="24.50" r="0.41" />
+                  <circle cx="26.50" cy="24.50" r="0.41" />
+                  <circle cx="27.50" cy="24.50" r="0.41" />
+                  <circle cx="28.50" cy="24.50" r="0.41" />
+                  <circle cx="11.50" cy="25.50" r="0.41" />
+                  <circle cx="12.50" cy="25.50" r="0.41" />
+                  <circle cx="13.50" cy="25.50" r="0.41" />
+                  <circle cx="16.50" cy="25.50" r="0.41" />
+                  <circle cx="21.50" cy="25.50" r="0.41" />
+                  <circle cx="22.50" cy="25.50" r="0.41" />
+                  <circle cx="26.50" cy="25.50" r="0.41" />
+                  <circle cx="29.50" cy="25.50" r="0.41" />
+                  <circle cx="30.50" cy="25.50" r="0.41" />
+                  <circle cx="10.50" cy="26.50" r="0.41" />
+                  <circle cx="11.50" cy="26.50" r="0.41" />
+                  <circle cx="14.50" cy="26.50" r="0.41" />
+                  <circle cx="15.50" cy="26.50" r="0.41" />
+                  <circle cx="16.50" cy="26.50" r="0.41" />
+                  <circle cx="17.50" cy="26.50" r="0.41" />
+                  <circle cx="19.50" cy="26.50" r="0.41" />
+                  <circle cx="22.50" cy="26.50" r="0.41" />
+                  <circle cx="23.50" cy="26.50" r="0.41" />
+                  <circle cx="24.50" cy="26.50" r="0.41" />
+                  <circle cx="25.50" cy="26.50" r="0.41" />
+                  <circle cx="26.50" cy="26.50" r="0.41" />
+                  <circle cx="28.50" cy="26.50" r="0.41" />
+                  <circle cx="30.50" cy="26.50" r="0.41" />
+                  <circle cx="10.50" cy="27.50" r="0.41" />
+                  <circle cx="12.50" cy="27.50" r="0.41" />
+                  <circle cx="13.50" cy="27.50" r="0.41" />
+                  <circle cx="16.50" cy="27.50" r="0.41" />
+                  <circle cx="18.50" cy="27.50" r="0.41" />
+                  <circle cx="19.50" cy="27.50" r="0.41" />
+                  <circle cx="20.50" cy="27.50" r="0.41" />
+                  <circle cx="21.50" cy="27.50" r="0.41" />
+                  <circle cx="25.50" cy="27.50" r="0.41" />
+                  <circle cx="27.50" cy="27.50" r="0.41" />
+                  <circle cx="28.50" cy="27.50" r="0.41" />
+                  <circle cx="29.50" cy="27.50" r="0.41" />
+                  <circle cx="30.50" cy="27.50" r="0.41" />
+                  <circle cx="10.50" cy="28.50" r="0.41" />
+                  <circle cx="11.50" cy="28.50" r="0.41" />
+                  <circle cx="12.50" cy="28.50" r="0.41" />
+                  <circle cx="15.50" cy="28.50" r="0.41" />
+                  <circle cx="17.50" cy="28.50" r="0.41" />
+                  <circle cx="18.50" cy="28.50" r="0.41" />
+                  <circle cx="19.50" cy="28.50" r="0.41" />
+                  <circle cx="21.50" cy="28.50" r="0.41" />
+                  <circle cx="23.50" cy="28.50" r="0.41" />
+                  <circle cx="24.50" cy="28.50" r="0.41" />
+                  <circle cx="25.50" cy="28.50" r="0.41" />
+                  <circle cx="26.50" cy="28.50" r="0.41" />
+                  <circle cx="27.50" cy="28.50" r="0.41" />
+                  <circle cx="28.50" cy="28.50" r="0.41" />
+                  <circle cx="29.50" cy="28.50" r="0.41" />
+                  <circle cx="10.50" cy="29.50" r="0.41" />
+                  <circle cx="12.50" cy="29.50" r="0.41" />
+                  <circle cx="14.50" cy="29.50" r="0.41" />
+                  <circle cx="16.50" cy="29.50" r="0.41" />
+                  <circle cx="17.50" cy="29.50" r="0.41" />
+                  <circle cx="20.50" cy="29.50" r="0.41" />
+                  <circle cx="22.50" cy="29.50" r="0.41" />
+                  <circle cx="23.50" cy="29.50" r="0.41" />
+                  <circle cx="24.50" cy="29.50" r="0.41" />
+                  <circle cx="25.50" cy="29.50" r="0.41" />
+                  <circle cx="27.50" cy="29.50" r="0.41" />
+                  <circle cx="29.50" cy="29.50" r="0.41" />
+                  <circle cx="10.50" cy="30.50" r="0.41" />
+                  <circle cx="12.50" cy="30.50" r="0.41" />
+                  <circle cx="13.50" cy="30.50" r="0.41" />
+                  <circle cx="14.50" cy="30.50" r="0.41" />
+                  <circle cx="15.50" cy="30.50" r="0.41" />
+                  <circle cx="16.50" cy="30.50" r="0.41" />
+                  <circle cx="19.50" cy="30.50" r="0.41" />
+                  <circle cx="21.50" cy="30.50" r="0.41" />
+                  <circle cx="24.50" cy="30.50" r="0.41" />
+                  <circle cx="25.50" cy="30.50" r="0.41" />
+                  <circle cx="26.50" cy="30.50" r="0.41" />
+                  <circle cx="27.50" cy="30.50" r="0.41" />
+                  <circle cx="28.50" cy="30.50" r="0.41" />
+                </g>
+              </svg>
+            </a>
+          </div>
+
+          <div class="archive-links-block">
+            <ul class="contact-links" id="contact-links">
+              <!-- Populated by js/main.js?v=35 -->
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-bind="designer.name">Maren Vale</span>
+      <span class="mono-label">Spatial &amp; Interior Design × Communication Design</span>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-data.js?v=35" defer></script>
+  <script src="js/main.js?v=35" defer></script>
+</body>
+</html>
