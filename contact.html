@@ -6,7 +6,7 @@
   <title>Contact · Nicole Botha</title>
   <meta
     name="description"
-    content="Contact Nicole Botha for Spatial & Communication Design collaborations across Ruakākā and Auckland."
+    content="Contact Nicole Botha for Spatial & Communication Design collaborations."
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="css/styles.css?v=35">
+  <link rel="stylesheet" href="css/styles.css?v=190">
   <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
 </head>
 <body data-page="contact">
@@ -61,7 +61,7 @@
     <section class="page-intro">
       <div class="container">
         <p class="eyebrow hero-enter" style="--d: 40ms;">Contact</p>
-        <h1 class="page-title hero-enter" style="--d: 110ms;">Let’s collaborate.</h1>
+        <h1 class="page-title hero-enter" style="--d: 110ms;">Let’s collaborate!</h1>
       </div>
     </section>
 
@@ -70,19 +70,25 @@
         <div class="scope-composer">
           <span class="mono-label">SELECT COLLABORATION FOCUS</span>
           <div class="scope-tabs" id="scope-tabs" role="tablist" aria-label="Select project discipline">
-            <!-- Populated by js/main.js?v=35 -->
+            <!-- Populated by js/main.js?v=190 -->
           </div>
 
           <div class="scope-response" id="scope-response" aria-live="polite">
             <p class="scope-note" id="scope-note"></p>
             <div class="scope-brief-field">
               <label for="scope-custom-note" class="mono-label">ADD OPTIONAL CONTEXT TO DRAFT (LOCATION / TIMELINE)</label>
-              <input
-                type="text"
+              <div class="brief-chips" role="group" aria-label="Quick-add to your brief">
+                <button type="button" class="brief-chip" data-add="Timeline: ">+ Timeline</button>
+                <button type="button" class="brief-chip" data-add="Budget: ">+ Budget</button>
+                <button type="button" class="brief-chip" data-add="Location: ">+ Location</button>
+                <button type="button" class="brief-chip" data-add="Site visit: ">+ Site visit</button>
+                <button type="button" class="brief-chip" data-add="Deliverables: ">+ Deliverables</button>
+              </div>
+              <textarea
                 id="scope-custom-note"
                 class="scope-input"
                 placeholder="e.g. Auckland exhibition space or brand identity collaboration"
-              >
+              ></textarea>
             </div>
             <div class="scope-actions">
               <a href="mailto:nicolebotha790@gmail.com" class="hero-action" id="tailored-mailto">
@@ -94,16 +100,32 @@
           </div>
         </div>
 
+        <div class="receipt-printer" id="receipt-printer">
+          <div class="receipt-slot" aria-hidden="true"></div>
+          <div class="receipt-feed">
         <aside class="receipt-card reveal" style="--reveal-delay: 80ms;" aria-label="Designer contact receipt">
           <div class="receipt-header">Designer</div>
+          <div class="receipt-sub">
+            <span>Nicole Botha · New Zealand</span>
+          </div>
+          <div class="receipt-meta" aria-hidden="true">
+            <span>No. 0790</span>
+            <span>BDes · AUT</span>
+          </div>
           <div class="receipt-stars" aria-hidden="true">* * * * * * * * * * * * * * * * * *</div>
 
           <div class="receipt-section-title">Disciplines</div>
           <ul class="receipt-disciplines" id="receipt-disciplines">
-            <li class="receipt-disc is-highlighted" data-disc="spatial">Spatial</li>
-            <li class="receipt-disc is-highlighted" data-disc="graphics">Graphics</li>
-            <li class="receipt-disc is-highlighted" data-disc="communication">Communication</li>
+            <li class="receipt-disc is-highlighted" data-disc="spatial"><span>Spatial</span><span class="receipt-qty">04</span></li>
+            <li class="receipt-disc is-highlighted" data-disc="graphics"><span>Graphics</span><span class="receipt-qty">06</span></li>
+            <li class="receipt-disc is-highlighted" data-disc="communication"><span>Communication</span><span class="receipt-qty">07</span></li>
           </ul>
+          <div class="receipt-total">
+            <span>Total · 11 projects</span>
+            <span>Double major</span>
+          </div>
+
+
 
           <div class="receipt-stars" aria-hidden="true">* * * * * * * * * * * * * * * * * *</div>
 
@@ -496,10 +518,15 @@
 
           <div class="archive-links-block">
             <ul class="contact-links" id="contact-links">
-              <!-- Populated by js/main.js?v=35 -->
+              <!-- Populated by js/main.js?v=190 -->
             </ul>
           </div>
+          <div class="receipt-dash" aria-hidden="true"></div>
+          <div class="receipt-barcode" aria-hidden="true"></div>
+          <div class="receipt-thanks">Thank you</div>
         </aside>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -511,7 +538,7 @@
     </div>
   </footer>
 
-  <script src="js/portfolio-data.js?v=35" defer></script>
-  <script src="js/main.js?v=35" defer></script>
+  <script src="js/portfolio-data.js?v=190" defer></script>
+  <script src="js/main.js?v=190" defer></script>
 </body>
 </html>

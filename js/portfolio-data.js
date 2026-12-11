@@ -8,16 +8,16 @@
 window.PORTFOLIO_DATA = {
   "designer": {
     "name": "Nicole Botha",
-    "credentialLine": "Communication & Spatial Designer · AUT Double Major",
-    "heroHeadline": "Small details. Meaningful spaces.",
-    "heroLead": "Second-year design student at AUT splitting time between Ruakākā and Auckland, drawn to the textures, effects, and colour that shape how we interact with ideas and experience spaces.",
+    "credentialLine": "Spatial & Communication Designer",
+    "heroHeadline": "Design influences how we experience life.",
+    "heroLead": "Design goes beyond the way we move through a space. Our experiences are influenced by the feel of a material, the way we interact with the objects around us and how it complements our taste of style.",
     "heroPlate": {
       "image": "assets/images/extracted/tepatiki-hero.png",
       "alt": "Te Patiki contemporary wharekai pergola and central firepit visualization by Nicole Botha",
       "caption": "Te Patiki · Contemporary Wharekai at Coyle Park, Auckland."
     },
-    "availability": "Available for remote work and creative collaboration across Ruakākā & Auckland.",
-    "location": "Ruakākā & Auckland, New Zealand",
+    "availability": "Available for remote work and creative collaboration.",
+    "location": "Auckland, New Zealand",
     "email": "nicolebotha790@gmail.com",
     "phone": "0224722479",
     "links": [
@@ -26,8 +26,12 @@ window.PORTFOLIO_DATA = {
         "href": "https://www.linkedin.com/in/nicolebotha-design"
       },
       {
-        "label": "Instagram",
-        "href": "https://instagram.com"
+        "label": "Dear Auckland",
+        "href": "https://vimeo.com/1243088378/f6b86813a1?fl=pl&fe=vl"
+      },
+      {
+        "label": "NZDW",
+        "href": "https://nzdesignawards.com/entries/arts-library/"
       }
     ]
   },
@@ -47,7 +51,7 @@ window.PORTFOLIO_DATA = {
       "title": "Terrafold",
       "meta": "Movable Sustainable Tiny-Home · SPAD612",
       "story": "A compact timber-and-rock home with a pivoting living room that rotates outward to reveal a deck, insulated with hemp, wool, and knitted tapestry.",
-      "image": "assets/images/extracted/terrafold-hero.png",
+      "image": "assets/images/extracted/terrafold-hero-green.png",
       "imageAlt": "Terrafold interior looking out through curved glazing"
     },
     {
@@ -56,7 +60,7 @@ window.PORTFOLIO_DATA = {
       "title": "Cheeky Chews",
       "meta": "Packaging & Campaign · Rebranding Sustainability",
       "story": "Vegetable-based sweets rebranding sustainability through playful character illustration, tactile unboxing, and 'You See Waste / We See Opportunity' posters.",
-      "image": "assets/images/extracted/cheeky-unboxing.png",
+      "image": "assets/images/extracted/cheeky-unboxing.png?v=2",
       "imageAlt": "Cheeky Chews packaging unboxing photography"
     }
   ],
@@ -79,11 +83,15 @@ window.PORTFOLIO_DATA = {
           "alt": "Elevated timber and steel truss bridge looking down into atrium"
         },
         {
+          "src": "assets/images/hidden-arts/street-front.jpg",
+          "alt": "Broadway street frontage with the timber portal and the hand-tagged canopy rising behind"
+        },
+        {
           "src": "assets/images/hidden-arts/portal.jpg",
           "alt": "Library of Hidden Arts illuminated streetfront entrance"
         },
         {
-          "src": "assets/images/hidden-arts/courtyard.jpg",
+          "src": "assets/images/hidden-arts/courtyard-crop.jpg",
           "alt": "Open-air courtyard with yellow pipe lighting and folded mesh screens"
         },
         {
@@ -93,6 +101,14 @@ window.PORTFOLIO_DATA = {
         {
           "src": "assets/images/hidden-arts/street-art.jpg",
           "alt": "Artist painting directly onto modular diamond-mesh canvas"
+        },
+        {
+          "src": "assets/images/hidden-arts/lane-centre-bridge.jpg",
+          "alt": "Nuffield Lane centre: steel truss bridge at night with yellow pipe lighting and living graffiti walls"
+        },
+        {
+          "src": "assets/images/hidden-arts/graffiti-wall.jpg",
+          "alt": "Open graffiti wall in stone with a spray-can shelf on the lit timber column"
         },
         {
           "src": "assets/images/hidden-arts/reading-lounge.jpg",
@@ -109,30 +125,38 @@ window.PORTFOLIO_DATA = {
         {
           "src": "assets/images/hidden-arts/mesh-detail.jpg",
           "alt": "Brushed brass tubular frame, diamond-mesh grid, and glowing orb pendant light detail"
+        },
+        {
+          "src": "assets/images/hidden-arts/hidden-arts-masterplan-nat.png",
+          "kind": "drawing",
+          "alt": "Masterplan, Nuffield Lane to 302 Broadway, 1:200"
+        },
+        {
+          "src": "assets/images/hidden-arts/hidden-arts-floorplan-lane-nat.png",
+          "kind": "drawing",
+          "alt": "Floorplan, Nuffield Lane, 1:200"
+        },
+        {
+          "src": "assets/images/hidden-arts/hidden-arts-broadway-plans.png",
+          "kind": "drawing",
+          "alt": "Floorplans, 302 Broadway, 1:100"
+        },
+        {
+          "src": "assets/images/hidden-arts/hidden-arts-broadway-sections-v5.png",
+          "kind": "drawing",
+          "alt": "Sections A, AA and B, 302 Broadway, 1:100"
+        },
+        {
+          "src": "assets/images/hidden-arts/hidden-arts-sheet-lane-sections.png",
+          "kind": "drawing",
+          "alt": "Sections A and B, Nuffield Lane, 1:100"
         }
       ],
       "storyLine": "An arts library celebrating Auckland’s youth graffiti culture, grounded in manaakitanga to bridge youth street artists and the wider community.",
       "synthesis": "The Library of Hidden Arts celebrates the sharing of creation and culture. Youth street art is claimed as a cultural practice, not a problem, and creates a setting where interaction feels natural and intimate. Understanding grows, and over time curiosity replaces assumption. Distance softens into familiarity, and Auckland shows its young people that their creativity belongs in the city, offering a new perspective of Auckland’s youth street culture.",
       "spatial": {
         "summary": "The Library of Hidden Arts is an arts library that celebrates Auckland’s youth graffiti culture. Grounded in manaakitanga (care for people, held between people), it gently closes the distance between youth street artists and the wider community. Unfolding at 302 Broadway (connecting Broadway St to Nuffield Lane) as an indoor library, a social library, a live studio, and a courtyard, it offers broader opportunities for youth artists and a dedicated space to express, learn, and create.",
-        "specs": [
-          {
-            "label": "Site",
-            "value": "302 Broadway – Nuffield Lane"
-          },
-          {
-            "label": "Spaces",
-            "value": "Library, Live Studio & Courtyard"
-          },
-          {
-            "label": "Drawings",
-            "value": "Floorplans & Sections A / AA / B"
-          },
-          {
-            "label": "Grounding",
-            "value": "Manaakitanga & Youth Culture"
-          }
-        ],
+        "specs": [],
         "materials": [
           {
             "name": "Bright Purple",
@@ -149,30 +173,9 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "communication": {
-        "summary": "In the open studio, young artists and professional muralists learn alongside one another, passing knowledge through generations. Rotating canvases give their stories opportunity to be shared, keeping alive the “adrenaline buzz” that forms the culture. Because the space is public, glimpses of work in progress introduce curiosity, and curiosity invites conversation.",
-        "specs": [
-          {
-            "label": "Program",
-            "value": "Study 1–3, Foyer, Social Library"
-          },
-          {
-            "label": "Format",
-            "value": "Rotating Canvases & Live Studio"
-          },
-          {
-            "label": "Scale",
-            "value": "1:100 @A2 Drawings"
-          },
-          {
-            "label": "Year",
-            "value": "2026"
-          }
-        ],
-        "artifacts": [
-          "Floorplans (302 Broadway to Nuffield Lane: Library, Study 1–3, Live Studio, Social Library)",
-          "Sections A, AA & B (1:100 @A2)",
-          "Rotating modular diamond-mesh canvases & illuminated streetfront portal"
-        ]
+        "logo": "assets/images/hidden-arts/hidden-arts-logo-yellow.png",
+        "logoAlt": "Library of Hidden Arts logo",
+        "summary": "The identity comes straight from the street. A hand-tagged logotype borrows the gesture of youth graffiti, and its spray-paint yellow, purple and blue run through the building, from the illuminated streetfront portal and wayfinding signs to the rotating mesh canvases. The branding isn’t applied afterwards; it is built into the walls, so the library reads as part of the street culture it celebrates rather than an institution about it."
       }
     },
     {
@@ -193,12 +196,21 @@ window.PORTFOLIO_DATA = {
           "alt": "Makers Avenue hero perspective"
         },
         {
-          "src": "assets/images/extracted/makers-plan.png",
+          "src": "assets/images/extracted/makers-plan-clear.png",
+          "kind": "drawing",
           "alt": "Full floorplan with 15 keyed zones"
         },
         {
           "src": "assets/images/extracted/makers-play.png",
           "alt": "Risk play and interactive blocks perspective"
+        },
+        {
+          "src": "assets/images/extracted/makers-compose-play.jpg",
+          "alt": "Compose panels folded into a climbing wall with a cargo net in the garden"
+        },
+        {
+          "src": "assets/images/extracted/makers-compose-den-fit.jpg",
+          "alt": "Compose panels linked into a play den with a canopy, soft floor and toy shelf"
         },
         {
           "src": "assets/images/extracted/makers-playroom.png",
@@ -209,11 +221,13 @@ window.PORTFOLIO_DATA = {
           "alt": "Creative Lane nap-time divider panels"
         },
         {
-          "src": "assets/images/extracted/makers-section-aa.png",
+          "src": "assets/images/extracted/makers-section-aa-soft.png",
+          "kind": "drawing",
           "alt": "Architectural Section AA"
         },
         {
-          "src": "assets/images/extracted/makers-section-bb.png",
+          "src": "assets/images/extracted/makers-section-bb-clear.png",
+          "kind": "drawing",
           "alt": "Architectural Section BB"
         },
         {
@@ -253,45 +267,24 @@ window.PORTFOLIO_DATA = {
         ],
         "materials": [
           {
-            "name": "Steel Framing",
-            "hex": "#5A5C5E"
+            "name": "Bubblegum Pink",
+            "hex": "#FCB0D4"
           },
           {
-            "name": "Rubber Bushings",
-            "hex": "#2D2D2D"
+            "name": "Sky Blue",
+            "hex": "#20C8F4"
           },
           {
-            "name": "Treated Timber",
-            "hex": "#B99976"
+            "name": "Lemon Yellow",
+            "hex": "#F8F04C"
+          },
+          {
+            "name": "Timber Brown",
+            "hex": "#6E4E32"
           }
         ]
       },
-      "communication": {
-        "summary": "Documented through a crisp spatial folio pairing annotated floorplans (15 keyed zones), Sections AA/BB, and narrative vignettes showing how children author their own environment.",
-        "specs": [
-          {
-            "label": "Drawings",
-            "value": "Sections AA/BB + Plan"
-          },
-          {
-            "label": "Keyed Zones",
-            "value": "15 Program Spaces"
-          },
-          {
-            "label": "Precedent",
-            "value": "The Yard (Burton 2025)"
-          },
-          {
-            "label": "Pedagogy",
-            "value": "Delany (2011)"
-          }
-        ],
-        "artifacts": [
-          "15-zone architectural floorplan with sunlit staff & nap-time acoustics",
-          "Cross-sectional elevations (Section AA & Section BB)",
-          "Compose modular joinery & material detail study"
-        ]
-      }
+      "communication": null
     },
     {
       "id": "terrafold",
@@ -303,43 +296,43 @@ window.PORTFOLIO_DATA = {
       "location": "Aotearoa New Zealand",
       "scale": "8.0 × 2.4 m Movable Home",
       "client": "AUT Spatial Studio (SPAD612)",
-      "image": "assets/images/nicole/tinyhomefront.jpg",
+      "image": "assets/images/nicole/tinyhomefront-crisp.jpg",
       "imageAlt": "Terrafold front elevation render",
       "gallery": [
         {
-          "src": "assets/images/nicole/tinyhomefront.jpg",
+          "src": "assets/images/nicole/tinyhomefront-crisp.jpg",
           "alt": "Terrafold front elevation render"
         },
         {
-          "src": "assets/images/extracted/terrafold-hero.png",
+          "src": "assets/images/extracted/terrafold-hero-green.png",
           "alt": "Terrafold living perspective"
         },
         {
-          "src": "assets/images/extracted/terrafold-interior.png",
-          "alt": "Terrafold interior tapestry perspectives"
-        },
-        {
-          "src": "assets/images/extracted/terrafold-diagram.png",
+          "src": "assets/images/extracted/terrafold-diagram-labelled.png",
+          "kind": "drawing",
           "alt": "Shifting Space pivoting living room diagram"
         },
         {
-          "src": "assets/images/extracted/terrafold-plans.png",
+          "src": "assets/images/extracted/terrafold-plans-clear.png",
+          "kind": "drawing",
           "alt": "Roof, Second Floor, and First Floor 8m x 2.4m plans"
         },
         {
-          "src": "assets/images/extracted/terrafold-section-long.png",
+          "src": "assets/images/extracted/terrafold-section-long-label.png",
+          "kind": "drawing",
           "alt": "Terrafold longitudinal section"
         },
         {
-          "src": "assets/images/extracted/terrafold-section-cross.png",
+          "src": "assets/images/extracted/terrafold-section-cross-label.png",
+          "kind": "drawing",
           "alt": "Terrafold cross section"
         },
         {
-          "src": "assets/images/extracted/terrafold-textiles.png",
+          "src": "assets/images/extracted/terrafold-textiles-fit.jpg",
           "alt": "Hemp base, woolen liner, and knitted wool drape"
         },
         {
-          "src": "assets/images/extracted/terrafold-walnut.png",
+          "src": "assets/images/extracted/terrafold-walnut-fit.jpg",
           "alt": "Rift Sawn Black Walnut material specimen"
         },
         {
@@ -347,11 +340,11 @@ window.PORTFOLIO_DATA = {
           "alt": "Terrafold interchangeable exterior perspective"
         },
         {
-          "src": "assets/images/extracted/terrafold-nature-within.png",
+          "src": "assets/images/extracted/terrafold-nature-within-fit.jpg",
           "alt": "Terrafold panoramic bathroom view"
         },
         {
-          "src": "assets/images/extracted/terrafold-tapestry.png",
+          "src": "assets/images/extracted/terrafold-tapestry-fit.jpg",
           "alt": "Terrafold comforting knitted tapestry bedroom"
         }
       ],
@@ -437,8 +430,14 @@ window.PORTFOLIO_DATA = {
           "alt": "Te Patiki central hearth and pātiki screen detail"
         },
         {
-          "src": "assets/images/extracted/tepatiki-section.png",
-          "alt": "Corten steel louvre section & basalt boulders"
+          "src": "assets/images/extracted/tepatiki-section-a-clear.png",
+          "kind": "drawing",
+          "alt": "Section through the pergola, hearth and seating podium"
+        },
+        {
+          "src": "assets/images/extracted/tepatiki-section-b-clear.png",
+          "kind": "drawing",
+          "alt": "Long section through the corten pergola frames and kitchen"
         },
         {
           "src": "assets/images/extracted/tepatiki-pergola.png",
@@ -453,19 +452,18 @@ window.PORTFOLIO_DATA = {
           "alt": "Pātiki-patterned open kitchen detail"
         },
         {
-          "src": "assets/images/extracted/tepatiki-plan.png",
+          "src": "assets/images/extracted/tepatiki-plan-clear.png",
+          "kind": "drawing",
           "alt": "Te Patiki basalt boulder plan and contour key"
         },
         {
-          "src": "assets/images/extracted/tepatiki-sections.png",
-          "alt": "Te Patiki annotated architectural sections"
-        },
-        {
-          "src": "assets/images/extracted/tepatiki-details.png",
+          "src": "assets/images/extracted/tepatiki-details-clear.png",
+          "kind": "drawing",
           "alt": "Corten steel louvre and pergola 1:100 joinery details"
         },
         {
-          "src": "assets/images/extracted/tepatiki-anatomy.png",
+          "src": "assets/images/extracted/tepatiki-anatomy-fixed.png",
+          "kind": "drawing",
           "alt": "Flounder anatomy to structural pergola diagram"
         }
       ],
@@ -473,24 +471,7 @@ window.PORTFOLIO_DATA = {
       "synthesis": "Drawing from Māori flounder-gathering history around Coyle Park, Te Patiki translates the pātiki pattern and flounder form into structural Corten steel louvres, basalt seating, and a shared hearth.",
       "spatial": {
         "summary": "Inspired by a wharekai, Te Patiki brings cooks, performers, and spectators into close proximity around a central firepit. A 200 mm SHS Corten steel louvered pergola, shaped like a flounder launching from the water, shelters the open kitchen while framing harbour views.",
-        "specs": [
-          {
-            "label": "Site",
-            "value": "Coyle Park Harbourfront"
-          },
-          {
-            "label": "Structure",
-            "value": "200/400 mm Corten SHS"
-          },
-          {
-            "label": "Datum",
-            "value": "APEX +2,800 · FFL +2,000"
-          },
-          {
-            "label": "Landscape",
-            "value": "Basalt & Harakeke"
-          }
-        ],
+        "specs": [],
         "materials": [
           {
             "name": "Weathered Corten Steel",
@@ -548,27 +529,27 @@ window.PORTFOLIO_DATA = {
       "gallery": [
         {
           "src": "assets/images/aut-fsae/autfsae-logo-wordmark.png",
-          "alt": "Overall Logo (Formula Car Silhouette) · Uniting all 4 engineering disciplines on Chassis Gray"
+          "alt": "Overall Logo (Formula Car Silhouette) · Uniting all 4 engineering disciplines"
         },
         {
-          "src": "assets/images/aut-fsae/autfsae-gear.png",
+          "src": "assets/images/aut-fsae/autfsae-gear-frame.jpg",
           "alt": "01 // Mechanical Engineering (Outer Spur Gear) · Stands for torque, drivetrain, chassis fabrication & structural precision"
         },
         {
-          "src": "assets/images/aut-fsae/autfsae-circuit.png",
+          "src": "assets/images/aut-fsae/autfsae-circuit-sharp.jpg",
           "alt": "02 // Electrical Engineering (Inner Circuit & Nodes) · Stands for HV powertrain, custom PCBs, sensors & telemetry"
         },
         {
-          "src": "assets/images/aut-fsae/autfsae-trace.png",
+          "src": "assets/images/aut-fsae/autfsae-trace-frame.jpg",
           "alt": "03 // Mathematical Formula (Crimson Square-Root Trace) · Stands for mathematical precision, downforce & livery speed lines"
         },
         {
-          "src": "assets/images/aut-fsae/autfsae-logo-emblem.jpg",
+          "src": "assets/images/aut-fsae/autfsae-logo-emblem-frame.jpg",
           "alt": "04 // Teardrop Apex & Crest Emblem · Stands for aerodynamic profile & primary standalone crest"
         },
         {
           "src": "assets/images/aut-fsae/autfsae-banner.png",
-          "alt": "Recruitment & Event Banner · Design, Build, Race standee linking to @autfsae"
+          "alt": "Recruitment & Event Banner"
         },
         {
           "src": "assets/images/aut-fsae/autfsae-pitlane-banner.jpg",
@@ -581,13 +562,15 @@ window.PORTFOLIO_DATA = {
         {
           "src": "assets/images/aut-fsae/autfsae-car-studio.jpg",
           "alt": "AUT FSAE formula car studio livery"
-        },
-        {
-          "type": "brand-manual",
-          "src": "assets/images/aut-fsae/autfsae-logo-wordmark.png",
-          "alt": "AUT FSAE Brand Identity & Design Manual (10 Pages)"
         }
       ],
+      "document": {
+        "title": "Brand Guidelines",
+        "label": "AUT FSAE · BRAND IDENTITY & DESIGN MANUAL",
+        "pdfUrl": "assets/docs/aut-fsae-brand-guidelines.pdf",
+        "pageCount": 10,
+        "pagePrefix": "assets/images/autfsae-guide/page-"
+      },
       "storyLine": "A unified motorsport brand identity & design manual for AUT Formula SAE, deconstructing the crest into four engineering components that each stand for a core team discipline.",
       "synthesis": "Engineered to Perform. Built as One. Our graphic system deconstructs the AUT FSAE logo into four isolated engineering components forming a formula car silhouette: the Outer Spur Gear (Mechanical Engineering: drivetrain & torque), Inner Circuit & Nodes (Electrical Engineering: HV powertrain & telemetry), Crimson Square-Root Trace (Mathematical precision & downforce), and Teardrop Apex (Aerodynamic profile).",
       "spatial": {
@@ -612,7 +595,7 @@ window.PORTFOLIO_DATA = {
         ],
         "materials": [
           {
-            "name": "Carbon Black (45%)",
+            "name": "Carbon Black (50%)",
             "hex": "#181817"
           },
           {
@@ -620,12 +603,8 @@ window.PORTFOLIO_DATA = {
             "hex": "#B41E1D"
           },
           {
-            "name": "Warm Titanium Cream (30%)",
+            "name": "Warm Titanium Cream (35%)",
             "hex": "#E6E3C6"
-          },
-          {
-            "name": "Chassis Slate (10%)",
-            "hex": "#4A4D50"
           }
         ]
       },
@@ -667,20 +646,53 @@ window.PORTFOLIO_DATA = {
       "location": "Aotearoa New Zealand",
       "scale": "Packaging & Campaign",
       "client": "Cheeky Chews (The Rough Cut)",
-      "image": "assets/images/extracted/cheeky-unboxing.png",
+      "cardImage": "assets/images/nicole/cheeky-gummies.jpg",
+      "image": "assets/images/extracted/cheeky-unboxing.png?v=2",
       "imageAlt": "Cheeky Chews vegetable-based sweet packaging unboxing",
       "gallery": [
         {
-          "src": "assets/images/extracted/cheeky-unboxing.png",
+          "src": "assets/images/extracted/cheeky-unboxing.png?v=2",
           "alt": "Cheeky Chews unboxing photography"
         },
         {
-          "src": "assets/images/extracted/cheeky-posters.png",
-          "alt": "You See Waste / We See Opportunity campaign posters"
+          "src": "assets/images/extracted/cheeky-mailer-darksides.jpg",
+          "alt": "Cheeky Chews mailer box opened: We locked in all of the nutrient goodness for you!"
         },
         {
-          "src": "assets/images/extracted/cheeky-dieline.png",
-          "alt": "Cheeky Chews carton packaging dieline"
+          "src": "assets/images/extracted/cheeky-posters-clear.png",
+          "kind": "drawing",
+          "alt": "You See Waste / We See Opportunity campaign posters",
+          "label": "Campaign Posters"
+        },
+        {
+          "src": "assets/images/extracted/cheeky-dieline-hires.png",
+          "kind": "drawing",
+          "alt": "Cheeky Chews Beetroot Bliss pouch packaging dieline",
+          "label": "Packaging Dieline"
+        },
+        {
+          "src": "assets/images/extracted/cheeky-box-sheet-1.jpg",
+          "kind": "drawing",
+          "alt": "Cheeky Chews gift box print sheet, A2 (Gift Box · Lid Inside)",
+          "label": "Gift Box · Lid Inside"
+        },
+        {
+          "src": "assets/images/extracted/cheeky-box-sheet-2.jpg",
+          "kind": "drawing",
+          "alt": "Cheeky Chews gift box print sheet, A2 (Gift Box · Base Outside)",
+          "label": "Gift Box · Base Outside"
+        },
+        {
+          "src": "assets/images/extracted/cheeky-box-sheet-3.jpg",
+          "kind": "drawing",
+          "alt": "Cheeky Chews gift box print sheet, A2 (Gift Box · Base Inside)",
+          "label": "Gift Box · Base Inside"
+        },
+        {
+          "src": "assets/images/extracted/cheeky-box-sheet-4.jpg",
+          "kind": "drawing",
+          "alt": "Cheeky Chews gift box print sheet, A2 (Gift Box · Lid Outside)",
+          "label": "Gift Box · Lid Outside"
         },
         {
           "src": "assets/images/extracted/cheeky-pouches.png",
@@ -697,16 +709,8 @@ window.PORTFOLIO_DATA = {
         {
           "type": "mp4",
           "src": "assets/images/nicole/cheeky-unboxing.mp4",
-          "thumb": "assets/images/extracted/cheeky-unboxing.png",
+          "thumb": "assets/images/extracted/cheeky-unboxing.png?v=2",
           "alt": "Cheeky Chews Unboxing Video"
-        },
-        {
-          "type": "pdf-booklet",
-          "src": "assets/images/cheeky-booklet/page-01.jpg",
-          "pdfUrl": "assets/docs/cheeky-chew-integrated-design-document.pdf",
-          "pageCount": 32,
-          "pagePrefix": "assets/images/cheeky-booklet/page-",
-          "alt": "GRAD711 Integrated Design Document: THE REJECTS CLUB: Cheeky Chew (32 Pages)"
         }
       ],
       "storyLine": "Vegetable-based sweets rebranding sustainability, pairing playful illustrated characters with 'You See Waste / We See Opportunity' campaign posters.",
@@ -743,6 +747,10 @@ window.PORTFOLIO_DATA = {
           {
             "name": "Beetroot Accent",
             "hex": "#8E3248"
+          },
+          {
+            "name": "Bright Yellow",
+            "hex": "#EADE36"
           }
         ]
       },
@@ -774,7 +782,25 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "externalUrl": "assets/docs/cheeky-chew-integrated-design-document.pdf",
-      "externalLabel": "Open Integrated Design Document (PDF) →"
+      "externalLabel": "Open Integrated Design Document (PDF) →",
+      "documents": [
+        {
+          "title": "Integrated Design Document",
+          "label": "GRAD711 · THE REJECTS CLUB: CHEEKY CHEW",
+          "pdfUrl": "assets/docs/cheeky-chew-integrated-design-document.pdf",
+          "pageCount": 32,
+          "pagePrefix": "assets/images/cheeky-booklet/page-"
+        },
+        {
+          "title": "Activity Booklet",
+            "booklet": true,
+          "label": "CHEEKY CHEWS · \"WE KNOW YOU. BUT DO YOU KNOW US?\"",
+          "pdfUrl": "assets/docs/cheeky-chews-booklet.pdf",
+          "pageCount": 14,
+          "pagePrefix": "assets/images/cheeky-zine/page-"
+        }
+      ],
+      "drawingsLabel": "Campaign & Packaging"
     },
     {
       "id": "the-botanic-trust",
@@ -802,7 +828,7 @@ window.PORTFOLIO_DATA = {
           "alt": "The Botanic Trust botanical recipe sheet"
         },
         {
-          "src": "assets/images/nicole/recipiecards.jpg",
+          "src": "assets/images/nicole/recipiecards-upright.jpg",
           "alt": "The Botanic Trust recipe cards collection"
         }
       ],
@@ -835,11 +861,11 @@ window.PORTFOLIO_DATA = {
           },
           {
             "name": "Uncoated Cream",
-            "hex": "#F5F3EF"
+            "hex": "#F1E8D2"
           },
           {
-            "name": "Charcoal Ink",
-            "hex": "#2D2D2D"
+            "name": "Orchid Pink",
+            "hex": "#D886C6"
           }
         ]
       },
@@ -867,14 +893,25 @@ window.PORTFOLIO_DATA = {
           "Bound Botanic Trust brand booklet and editorial spread layouts",
           "Closed cover tactile print specimen",
           "Collectible botanical recipe card set"
-        ]
+        ],
+        "patterns": {
+          "src": "assets/images/nicole/botanic-patterns.svg",
+          "names": [
+            "Leaflet",
+            "Flower",
+            "Fern",
+            "Rosette",
+            "Bloom"
+          ],
+          "note": "The pattern system grows from a single plant leaflet. Its outline is redrawn as string art: straight lines strung between points on the edge, so the curve of the leaf emerges from the lines themselves. Repeated, rotated and layered, that same construction becomes a four-petal flower, a fern-like fan and rosettes at every scale, so one simple motif can imitate many different plant and flora types across the booklet, cards and passes."
+        }
       }
     },
     {
       "id": "korero-27",
       "index": "08",
       "title": "KŌRERO '27",
-      "discipline": "Exhibition Design · Festival Identity",
+      "discipline": "Event Branding · Festival Identity",
       "filterGroup": "communication",
       "year": "2024",
       "location": "AUT City Campus, Auckland",
@@ -892,11 +929,11 @@ window.PORTFOLIO_DATA = {
           "alt": "KŌRERO '27 physical brochure cover"
         },
         {
-          "src": "assets/images/extracted/korero-poster.png",
+          "src": "assets/images/extracted/korero-poster-white.jpg",
           "alt": "KŌRERO '27 high-res festival poster"
         },
         {
-          "src": "assets/images/extracted/korero-guide.png",
+          "src": "assets/images/extracted/korero-guide-white.jpg",
           "alt": "KŌRERO '27 folded timetable and campus map"
         },
         {
@@ -909,7 +946,7 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "storyLine": "Uniting eight designers' styles in a playful post-modern exhibition space, complete with a physical scale model, campus map, timetable, and poster.",
-      "synthesis": "Kōrero '27 bridges both majors directly: guest speakers' typographic and colour rhythms drive the folded festival guide, wayfinding map, and physical gallery installation alike.",
+      "synthesis": "Kōrero '27 bridges space and communication directly: guest speakers' typographic and colour rhythms drive the folded festival guide, wayfinding map, and physical gallery installation alike.",
       "spatial": {
         "summary": "Hosted at Te Wai Pū Kōrero Gallery (AUT City Campus), the exhibition combines eight designers' distinct styles into a vibrant post-modern spatial layout verified through physical scale modelling.",
         "specs": [
@@ -932,12 +969,16 @@ window.PORTFOLIO_DATA = {
         ],
         "materials": [
           {
-            "name": "Gallery Alabaster",
-            "hex": "#F2EFE9"
-          },
-          {
             "name": "Festival Acid Lime",
             "hex": "#B9D432"
+          },
+          {
+            "name": "Signal Yellow",
+            "hex": "#DDDE42"
+          },
+          {
+            "name": "Kōrero Sky Blue",
+            "hex": "#54C0E3"
           },
           {
             "name": "Deep Charcoal Print",
@@ -994,7 +1035,7 @@ window.PORTFOLIO_DATA = {
           "alt": "Babylon weight specimen (Light to Bold)"
         },
         {
-          "src": "assets/images/extracted/babylon-alphabet.png",
+          "src": "assets/images/extracted/babylon-alphabet-wide.png",
           "alt": "Babylon A–Z geometric alphabet"
         }
       ],
@@ -1072,6 +1113,7 @@ window.PORTFOLIO_DATA = {
       "location": "Auckland, New Zealand",
       "scale": "Typeface & Numeral System",
       "client": "Communication Design Studio",
+      "cardImage": "assets/images/perspective/perspective-card.png",
       "image": "assets/images/perspective/perspective-cover.png",
       "imageAlt": "Perspective metallic gold rotational ambigram wordmark on espresso brown",
       "gallery": [
@@ -1166,15 +1208,23 @@ window.PORTFOLIO_DATA = {
       "location": "Auckland, New Zealand",
       "scale": "Brand Mark & Social Identity",
       "client": "Church Hopper (Creator Brand)",
-      "image": "assets/images/church-hopper/church-hopper-logo.png",
+      "cardImage": "assets/images/church-hopper/church-hopper-logo-pink.png",
+      "image": "assets/images/church-hopper/church-hopper-logo-frame.png",
       "imageAlt": "Church Hopper architectural linework emblem on soft peach-to-blush gradient",
       "gallery": [
         {
-          "src": "assets/images/church-hopper/church-hopper-logo.png",
+          "src": "assets/images/church-hopper/church-hopper-logo-frame.png",
           "alt": "Church Hopper primary emblem & colourway"
         },
         {
-          "src": "assets/images/church-hopper/church-hopper-variants.png",
+          "type": "mp4",
+          "src": "assets/images/church-hopper/church-hopper-light4.mp4",
+          "thumb": "assets/images/church-hopper/church-hopper-logo-frame.png",
+          "ambient": true,
+          "alt": "Church Hopper emblem: a spark of light traces the path and hops over the roof"
+        },
+        {
+          "src": "assets/images/church-hopper/church-hopper-variants-wide.png",
           "alt": "Church Hopper 9-variant logo colourway & organic wash exploration"
         },
         {
@@ -1192,16 +1242,16 @@ window.PORTFOLIO_DATA = {
             "value": "2025"
           },
           {
-            "label": "Subject",
-            "value": "Church Exploration & Media"
+            "label": "Client",
+            "value": "Church Hopper (Creator Brand)"
           },
           {
-            "label": "Motif",
-            "value": "Gables, Arches & Hop Arcs"
+            "label": "Location",
+            "value": "Auckland, New Zealand"
           },
           {
-            "label": "Format",
-            "value": "Digital & Social Identity"
+            "label": "Scale",
+            "value": "Brand Mark & Social Identity"
           }
         ],
         "materials": [
@@ -1247,17 +1297,124 @@ window.PORTFOLIO_DATA = {
       },
       "externalUrl": "https://www.instagram.com/reel/DeVj1zAPMdi/",
       "externalLabel": "View Branding on Instagram (@churchhopper) →"
+    },
+    {
+      "id": "called-eastercamp",
+      "index": "12",
+      "title": "Called",
+      "discipline": "Apparel Graphic · Northern Eastercamp 2025",
+      "filterGroup": "communication",
+      "year": "2025",
+      "location": "Northern Eastercamp, New Zealand",
+      "scale": "Jumper Back Print & Merch",
+      "client": "Northern Eastercamp 2025",
+      "cardImage": "assets/images/eastercamp/called-hoodie-street.jpg",
+      "image": "assets/images/eastercamp/called-hoodie-street.jpg",
+      "imageAlt": "Called jumper back print worn on a city street",
+      "gallery": [
+        {
+          "src": "assets/images/eastercamp/called-hoodie-street.jpg",
+          "alt": "Called back print on a white hoodie, worn on the street"
+        },
+        {
+          "src": "assets/images/eastercamp/called-flatlay-photo.jpg",
+          "alt": "Flat-lay mockup: Called back print on a white heavyweight hoodie"
+        },
+        {
+          "src": "assets/images/eastercamp/called-colourways-photo.jpg",
+          "alt": "Colourways on the rail: chalk, bubblegum and washed black"
+        },
+        {
+          "src": "assets/images/eastercamp/called-artwork-card.jpg",
+          "alt": "Called print artwork: a retro Nokia receiving the message from Jesus"
+        },
+        {
+          "src": "assets/images/eastercamp/called-poster-photo.jpg",
+          "alt": "Event poster taped to a plaster wall"
+        },
+        {
+          "src": "assets/images/eastercamp/called-tote-photo.jpg",
+          "alt": "Camp tote in natural canvas"
+        }
+      ],
+      "storyLine": "A jumper design for Northern Eastercamp 2025 built around the theme of answering God’s call, told through a retro Nokia receiving a text from Jesus.",
+      "synthesis": "The call arrives the way a 2000s kid would remember it: a message lighting up an old Nokia. “Jesus Called: Come follow me and I will make you fishers of people.” Glitched, stacked type and keypad numbers carry the retro feel, while “Come follow me” repeats like a ringtone you can’t ignore.",
+      "spatial": {
+        "summary": "Designed to be worn across camp and long after it: a full back print sized for heavyweight hoodies, with the same artwork carried onto posters and totes.",
+        "specs": [
+          {
+            "label": "Year",
+            "value": "2025"
+          },
+          {
+            "label": "Event",
+            "value": "Northern Eastercamp"
+          },
+          {
+            "label": "Theme",
+            "value": "Answering God’s Call"
+          },
+          {
+            "label": "Format",
+            "value": "Jumper Back Print"
+          }
+        ],
+        "materials": [
+          {
+            "name": "Hot Pink",
+            "hex": "#DB386D"
+          },
+          {
+            "name": "Acid Lime",
+            "hex": "#C0CB5C"
+          },
+          {
+            "name": "Bubblegum",
+            "hex": "#E3A3C3"
+          },
+          {
+            "name": "Nokia Red",
+            "hex": "#C94C33"
+          }
+        ]
+      },
+      "communication": {
+        "summary": "A retro, Y2K-inspired graphic: the Nokia brick phone becomes the messenger, glitch-cut “CALLED” type runs down the spine of the design, and “Come follow me” repeats as a texture. Matthew 4:19 is set inside the phone screen as the text message itself.",
+        "specs": [
+          {
+            "label": "Verse",
+            "value": "Matthew 4:19"
+          },
+          {
+            "label": "Vibe",
+            "value": "Retro · Y2K"
+          },
+          {
+            "label": "Type",
+            "value": "Glitched Display Stack"
+          },
+          {
+            "label": "Applications",
+            "value": "Hoodie, Poster, Tote"
+          }
+        ],
+        "artifacts": [
+          "Full back print for the camp jumper",
+          "Colourway exploration across three garment colours",
+          "Poster and tote applications"
+        ]
+      }
     }
   ],
   "practice": {
     "studioImage": "assets/images/extracted/korero-brochure-front.png",
     "studioImageAlt": "Physical printed brochure and spatial design exhibition work by Nicole Botha",
-    "lead": "While I value spatial and interior design deeply, brand and graphic design have always been a parallel passion, using the same process of researching, drafting, prototyping, and trialling across both worlds.",
+    "lead": "Spatial and interior design is the core of my practice: shaping how people move through, gather in and experience a space is what drives my passion. While I specialise in spatial and interior design, I have a strong love for brand and graphic design, which plays a valuable role within my spatial design practice.",
     "about": {
       "heading": "Nicole Botha",
       "image": "assets/images/nicole/nicole-portrait.jpg",
-      "bio": "I am a spatial and interior designer based in Tāmaki Makaurau, Auckland, currently a second year Bachelor of Design student at AUT double majoring in Spatial and Interior Design and Communication Design. Moving between Ruakākā and Auckland, I am driven by an innovative response that adapts to the needs of each design. My practice focuses on spatial performance and immersive environments with the goal of making spaces both practical and engaging, from measured floorplans and tactile materials to custom typography, packaging, and brand systems.",
-      "note": "I draw inspiration from my appreciation of natural landscapes and human interaction, balancing community needs and long term sustainability by repurposing materials into refined aesthetics across my projects. Alongside studio, I serve in Socials and Operations Management for AUT FSAE and Executive Communications and Marketing for the AUT Start Up Club and IEEE Student Branch."
+      "bio": "I am a spatial and interior designer based in Tāmaki Makaurau, Auckland. I’m a Bachelor of Design graduate from AUT, having double majored in Spatial and Interior Design and Communication Design. I am driven by an innovative response that adapts to the needs of each design. My practice focuses on spatial performance and immersive environments with the goal of making spaces both practical and engaging, from measured floorplans and tactile materials to custom typography, packaging, and brand systems.",
+      "note": "I draw inspiration from my appreciation of natural landscapes and human interaction, balancing community needs and long term sustainability by repurposing materials into refined aesthetics across my projects. Alongside studio, I serve in Socials and Operations Management for AUT FSAE as an executive member and operations manager."
     },
     "stages": [
       {
@@ -1290,24 +1447,28 @@ window.PORTFOLIO_DATA = {
       }
     ],
     "education": {
-      "degree": "Bachelor of Design · Second-Year Student",
-      "majors": "Double Major: Spatial & Interior Design + Communication Design",
-      "institution": "Auckland University of Technology (AUT)",
+      "degree": "Bachelor of Design",
+      "majors": "Spatial & Interior Design + Communication Design",
+      "institution": "Auckland University of Technology",
+      "institutionShort": "AUT",
       "thesisTitle": "\"Appreciating the small details that shape how we interact with ideas and experience spaces.\""
     },
     "achievements": [
       "AUT Scholarship · Welcome to Auckland",
+      "Waikato Scholarship for Outstanding Achievement 2023",
+      {
+        "text": "Dear Auckland 2026",
+        "linkLabel": "Watch the film ↗",
+        "href": "https://vimeo.com/1243088378/f6b86813a1?fl=pl&fe=vl"
+      },
       {
         "text": "NZDW Finalist 2027 · Open Brief Project",
-        "linkLabel": "Arts Library · NZ Design Awards →",
+        "linkLabel": "View entry ↗",
         "href": "https://nzdesignawards.com/entries/arts-library/"
-      },
-      "Waikato Scholarship for Outstanding Achievement 2023"
+      }
     ],
     "involvement": [
-      "AUT FSAE · Socials & Operations Management",
-      "AUT Start-Up Club · Executive Communications & Marketing",
-      "IEEE Student Branch · Executive Communications & Marketing"
+      "AUT FSAE · Executive Member, Operations Manager"
     ],
     "spatialSkills": [
       "Spatial Planning & Interior Visualization",
@@ -1317,7 +1478,7 @@ window.PORTFOLIO_DATA = {
     ],
     "commSkills": [
       "Brand Identity & Packaging Systems",
-      "Custom Display Typography (Babylon)",
+      "Custom Display Typography",
       "Editorial Booklets, Brochures & Posters",
       "Design Guidelines & Documentation"
     ]
@@ -1325,24 +1486,10 @@ window.PORTFOLIO_DATA = {
   "contactScopes": [
     {
       "id": "combined",
-      "label": "Both Disciplines",
+      "label": "Spatial + Communication",
       "subject": "Spatial + Communication Design Collaboration",
-      "note": "Available for remote work and creative collaboration across Ruakākā and Auckland, combining spatial environments with brand and print storytelling.",
+      "note": "Available for remote work and creative collaboration, combining spatial environments with brand storytelling.",
       "draftBody": "Hi Nicole,\n\nWe'd love to collaborate on a project spanning spatial and communication design..."
-    },
-    {
-      "id": "spatial",
-      "label": "Spatial & Interior",
-      "subject": "Spatial Design Collaboration",
-      "note": "Focused on exhibition environments, spatial planning, architectural visualization, and meaningful interior experiences.",
-      "draftBody": "Hi Nicole,\n\nWe're reaching out regarding a spatial design project or studio opportunity..."
-    },
-    {
-      "id": "communication",
-      "label": "Communication & Brand",
-      "subject": "Communication Design Collaboration",
-      "note": "Focused on visual identity, packaging architecture, custom typography, editorial booklets, and posters.",
-      "draftBody": "Hi Nicole,\n\nWe'd love to discuss a communication design or branding collaboration..."
     }
   ]
 };

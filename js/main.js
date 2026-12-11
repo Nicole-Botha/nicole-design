@@ -44,8 +44,8 @@
     const y = k === 1 ? 0 : Math.round(((1 - bn - k) / (1 - k)) * 100);
     const kp = Math.round(k * 100);
     return {
-      rgb: `RGB(${r}, ${g}, ${b})`,
-      cmyk: `CMYK(${c}, ${m}, ${y}, ${kp})`
+      rgb: `RGB: ${r}, ${g}, ${b}`,
+      cmyk: `CMYK: ${c}, ${m}, ${y}, ${kp}`
     };
   }
 
@@ -246,7 +246,9 @@
 
       const activeLink = nav.querySelector('a[aria-current="page"]');
       const movePill = (target) => {
-        if (!target || window.innerWidth <= 760) {
+        // hide only when the nav has collapsed into the mobile menu (matches the CSS breakpoint)
+        const collapsed = toggle && getComputedStyle(toggle).display !== "none";
+        if (!target || collapsed) {
           pill.style.opacity = "0";
           return;
         }
@@ -257,6 +259,8 @@
 
       requestAnimationFrame(() => movePill(activeLink));
       window.addEventListener("resize", () => movePill(activeLink));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill(activeLink));
+      if (window.ResizeObserver) new ResizeObserver(() => { if (!nav.classList.contains("has-hover-target")) movePill(activeLink); }).observe(nav);
 
       links.forEach((link) => {
         link.addEventListener("mouseenter", () => {
@@ -384,14 +388,26 @@
       });
     }
 
+    // Round 74 · shared palette markup (spatial tab + branding-only communication tab)
+    function paletteHtml(materials) {
+      if (!materials || !materials.length) return "";
+      return `<div class="folio-comm-palette"><span class="mono-label">Colour Palette</span><div class="material-row" style="--mc:${Math.min(materials.length, 4)}">` +
+        materials.map((m) => { const codes = hexToRgbCmyk(m.hex); return `<span class="material-chip"><span class="material-swatch" style="background:${escapeHtml(m.hex)}"></span><span class="material-info"><span class="material-name">${escapeHtml(m.name)}</span><span class="material-codes"><span>${escapeHtml(codes.rgb)}</span><span>${escapeHtml(codes.cmyk)}</span></span></span></span>`; }).join("") +
+        `</div></div>`;
+    }
+
     function renderFolioPanel(project) {
       if (!panelEl) return;
+      // Round 72 · projects can drop the Communication tab (communication: null)
+      const commTab = document.querySelector('.persp-tab[data-view="communication"]');
+      if (commTab) commTab.hidden = !project.communication;
+      if (!project.communication && state.activePerspective === "communication") { state.activePerspective = "spatial"; syncPerspectiveTabs(); }
 
       if (state.activePerspective === "spatial") {
         const s = project.spatial;
         panelEl.innerHTML = `
           <p class="folio-summary">${escapeHtml(s.summary)}</p>
-          <div class="folio-specs">
+          <div class="folio-specs"${s.specs.length ? "" : " hidden"}>
             ${s.specs
               .map(
                 (item) => `
@@ -405,7 +421,7 @@
           </div>
           <div>
             <span class="mono-label">Material Palette</span>
-            <div class="material-row">
+            <div class="material-row" style="--mc:${Math.min(s.materials.length, 4)}">
               ${s.materials
                 .map((m) => {
                   const codes = hexToRgbCmyk(m.hex);
@@ -414,7 +430,7 @@
                       <span class="material-swatch" style="background:${escapeHtml(m.hex)}"></span>
                       <span class="material-info">
                         <span class="material-name">${escapeHtml(m.name)}</span>
-                        <span class="material-codes">${escapeHtml(codes.rgb)} · ${escapeHtml(codes.cmyk)}</span>
+                        <span class="material-codes"><span>${escapeHtml(codes.rgb)}</span><span>${escapeHtml(codes.cmyk)}</span></span>
                       </span>
                     </span>
                   `;
@@ -425,9 +441,17 @@
         `;
       } else if (state.activePerspective === "communication") {
         const c = project.communication;
+        if (c.logo) {
+          panelEl.innerHTML = `<figure class="folio-comm-logo"><img src="${escapeHtml(c.logo)}" alt="${escapeHtml(c.logoAlt || project.title + " logo")}"></figure>${c.summary ? `<p class="folio-summary folio-comm-note">${escapeHtml(c.summary)}</p>` : ""}${paletteHtml(project.spatial && project.spatial.materials)}`;
+          replayEntrance(panelEl);
+          return;
+        }
+        const pat = c.patterns;
+        const patHtml = pat ? `<div class="folio-patterns"><span class="mono-label">Pattern System</span><img src="${escapeHtml(pat.src)}" alt="Botanical string-art patterns derived from a plant leaflet"><div class="folio-pattern-names" style="--pn:${(pat.names || []).length}">${(pat.names || []).map((n) => `<span>${escapeHtml(n)}</span>`).join("")}</div>${pat.note ? `<p class="folio-pattern-note">${escapeHtml(pat.note)}</p>` : ""}</div>` : "";
         panelEl.innerHTML = `
           <p class="folio-summary">${escapeHtml(c.summary)}</p>
-          <div class="folio-specs">
+          ${patHtml}
+          <div class="folio-specs"${c.specs.length ? "" : " hidden"}>
             ${c.specs
               .map(
                 (item) => `
@@ -448,7 +472,7 @@
         `;
       } else {
         panelEl.innerHTML = `
-          <span class="mono-label">Where Both Majors Converge</span>
+          <span class="mono-label">Where Space and Communication Meet</span>
           <p class="synthesis-quote">${escapeHtml(project.synthesis)}</p>
         `;
       }
@@ -486,9 +510,220 @@
 
       const thumbsWrap = document.getElementById("folio-thumbs");
       if (thumbsWrap) {
-        const items = Array.isArray(project.gallery) && project.gallery.length
+        const allItems = Array.isArray(project.gallery) && project.gallery.length
           ? project.gallery
           : [{ src: project.image, alt: project.imageAlt }];
+        // Round 55 · floorplans, sections and diagrams sit in their own block below the photos
+        const photoItems = allItems.filter((g) => g.kind !== "drawing");
+        const items = photoItems.length ? photoItems : allItems;
+        const drawingItems = allItems.filter((g) => g.kind === "drawing");
+        const oldDrawings = document.getElementById("folio-drawings");
+        if (oldDrawings) oldDrawings.remove();
+        if (drawingItems.length && figureEl && figureEl.parentElement) {
+          const block = document.createElement("section");
+          block.id = "folio-drawings";
+          block.className = "folio-drawings";
+          // Round 64 · drawing set viewer: one featured sheet on a quiet stage, an index strip of equal tiles below
+          const pad = (n) => String(n).padStart(2, "0");
+          block.innerHTML = `<div class="dset-head"><span class="mono-label">${escapeHtml(project.drawingsLabel || "Floorplans & Drawings")}</span><span class="dset-count"><b>01</b> / ${pad(drawingItems.length)}</span></div>` +
+            `<div class="dset-stage"><img class="dset-main" src="${escapeHtml(drawingItems[0].src)}" alt="${escapeHtml(drawingItems[0].alt || "")}"></div>` +
+            `<div class="dset-index" style="--n:${Math.max(4, Math.min(drawingItems.length, 6))}">` +
+            drawingItems.map((d, i) => `<button type="button" class="dset-tile${i === 0 ? " is-active" : ""}" data-i="${i}" aria-label="Show drawing ${i + 1}"><img src="${escapeHtml(d.src)}" alt=""><span>${pad(i + 1)}${d.label ? ` · ${escapeHtml(d.label)}` : ""}</span></button>`).join("") +
+            `</div>`;
+          figureEl.parentElement.insertBefore(block, figureEl.nextSibling);
+          const mainImg = block.querySelector(".dset-main");
+          const countEl = block.querySelector(".dset-count b");
+          block.querySelectorAll(".dset-tile").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.dataset.i); const d = drawingItems[i];
+              block.querySelectorAll(".dset-tile").forEach((t) => t.classList.toggle("is-active", t === btn));
+              mainImg.classList.add("is-swapping");
+              setTimeout(() => { mainImg.src = d.src; mainImg.alt = d.alt || ""; countEl.textContent = pad(i + 1); }, 180);
+              mainImg.onload = () => mainImg.classList.remove("is-swapping");
+            });
+          });
+          // Round 71 · wide presentation sheets: widen the stage to the sheets so they read large
+          Promise.all(drawingItems.map((d) => new Promise((res) => { const im = new Image(); im.onload = () => res(im.naturalWidth / im.naturalHeight); im.onerror = () => res(0); im.src = d.src; })))
+            .then((rs) => {
+              if (!rs.some((r) => r >= 2.2)) return;
+              const stage = block.querySelector(".dset-stage");
+              const fit = (i) => { stage.style.aspectRatio = String(Math.min(Math.max(rs[i] || 1.6, 1.6), 3.4)); };
+              fit(0);
+              block.querySelectorAll(".dset-tile").forEach((btn) => btn.addEventListener("click", () => setTimeout(() => fit(Number(btn.dataset.i)), 180)));
+            });
+        }
+
+        // Round 77 · a project's design document sits in its own section, separate from the image slider
+        // Round 81 · a project can carry several documents; each gets its own page-turning section, in order
+        document.querySelectorAll(".folio-doc").forEach((x) => x.remove());
+        const docList = project.documents || (project.document ? [project.document] : []);
+        let docAnchor = null;
+        if (figureEl && figureEl.parentElement) docList.forEach((d, docIdx) => {
+          const sec = document.createElement("section");
+          if (docIdx === 0) sec.id = "folio-doc";
+          sec.className = "folio-doc";
+          const tot = d.pageCount || 1;
+          const pad2 = (n) => String(n).padStart(2, "0");
+          const pageSrc = (i) => `${d.pagePrefix}${pad2(i + 1)}.jpg`;
+          let busy = false;
+          // Round 83 · paper leaf: a strip-built page that curls as it turns, two-sided, lit by its angle
+          const N_STRIPS = 14;
+          const stripPos = (x0, x1, i) => { const r = N_STRIPS / (x1 - x0); return `${((x0 * r + i) / (r - 1)) * 100}% 0`; };
+          const stripSize = (x0, x1) => `${(N_STRIPS / (x1 - x0)) * 100}% 100%`;
+          const buildLeaf = () => {
+            const leaf = document.createElement("div"); leaf.className = "pl-leaf";
+            let parent = leaf; const strips = [];
+            for (let i = 0; i < N_STRIPS; i++) {
+              const st = document.createElement("div"); st.className = "pl-strip" + (i === 0 ? " pl-root" : "");
+              st.innerHTML = `<i class="pl-face pl-front"><b class="pl-ink"></b><b class="pl-lit"></b></i><i class="pl-face pl-back"><b class="pl-ink"></b><b class="pl-lit"></b></i>`;
+              parent.appendChild(st); strips.push(st); parent = st;
+            }
+            leaf.strips = strips; return leaf;
+          };
+          // face = {src, x0, x1, paper}: x0..x1 = which horizontal slice of the page image the face shows
+          const paintLeaf = (leaf, front, back) => {
+            leaf.strips.forEach((st, i) => {
+              const f = st.children[0].firstChild, bk = st.children[1].firstChild;
+              f.style.backgroundImage = `url("${front.src}")`; f.style.backgroundSize = stripSize(front.x0, front.x1); f.style.backgroundPosition = stripPos(front.x0, front.x1, i);
+              const j = back.paper ? i : N_STRIPS - 1 - i;
+              bk.style.backgroundImage = `url("${back.src}")`; bk.style.backgroundSize = stripSize(back.x0, back.x1); bk.style.backgroundPosition = stripPos(back.x0, back.x1, j);
+              st.children[1].classList.toggle("pl-paper", !!back.paper);
+            });
+          };
+          const turnLeaf = (leaf, from, to, shadows, onEnd) => {
+            const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 10 : 1050;
+            const sign = to < from ? 1 : -1;
+            const t0 = performance.now();
+            const frame = (now) => {
+              const t = Math.min(1, (now - t0) / dur);
+              const e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+              const A = from + (to - from) * e;
+              const lift = Math.sin(Math.PI * t);
+              const bend = sign * lift * 5.2;
+              leaf.strips.forEach((st, i) => {
+                const ang = i === 0 ? A : bend;
+                st.style.transform = `rotateY(${ang}deg)`;
+                const c = (A + i * bend) * Math.PI / 180;
+                const k = Math.abs(Math.cos(c));
+                st.children[0].lastChild.style.opacity = String((1 - k) * .55);
+                st.children[1].lastChild.style.opacity = String((1 - k) * .45);
+                st.children[0].lastChild.style.setProperty("--sheen", String(lift * k * .22));
+              });
+              shadows.forEach((sh) => { sh.style.opacity = String(lift * .55); });
+              if (t < 1) requestAnimationFrame(frame); else onEnd();
+            };
+            // pose the leaf before it shows, so it never flashes its previous position
+            frame(t0); leaf.style.visibility = "visible";
+          };
+          const decoded = new Map();
+          const pre = (srcs) => Promise.all(srcs.map((u) => { if (!decoded.has(u)) { const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => im)); } return decoded.get(u); }));
+          const head = `<div class="dset-head"><span class="mono-label">${escapeHtml(d.title || "Design Document")}</span><span class="dset-count"><b>01</b> / ${pad2(tot)}</span></div>`;
+          const ctrls = `<div class="doc-controls"><button type="button" class="doc-btn" data-doc-prev>‹ Prev</button><span class="doc-label">${escapeHtml(d.label || "")}</span>${d.pdfUrl ? `<a class="doc-btn doc-pdf" href="${escapeHtml(d.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>` : ""}<button type="button" class="doc-btn" data-doc-next>Next ›</button></div>`;
+          let go;
+          if (d.booklet) {
+            // Round 83 · a saddle-stitched booklet: each PDF page is a spread; page 1 holds the front cover (right) and back cover (left)
+            const last = tot; // states 0 (closed, front) .. tot-1 spreads .. tot (closed, back)
+            sec.classList.add("is-booklet");
+            sec.innerHTML = head + `<div class="bk-stage"><div class="bk-book"><div class="bk-half bk-l"><i class="pl-shadow"></i></div><div class="bk-half bk-r"><i class="pl-shadow"></i></div><i class="bk-spine"></i></div></div>` + ctrls;
+            const book = sec.querySelector(".bk-book"), L = sec.querySelector(".bk-l"), R = sec.querySelector(".bk-r");
+            const leaf = buildLeaf(); leaf.classList.add("bk-leaf"); book.appendChild(leaf);
+            const countEl = sec.querySelector(".dset-count");
+            const half = (st, side) => {
+              if (st <= 0) return side === "r" ? { src: pageSrc(0), x0: .5, x1: 1 } : null;
+              if (st >= last) return side === "l" ? { src: pageSrc(0), x0: 0, x1: .5 } : null;
+              return { src: pageSrc(st), x0: side === "l" ? 0 : .5, x1: side === "l" ? .5 : 1 };
+            };
+            const setHalf = (el, f) => {
+              el.classList.toggle("is-empty", !f);
+              el.style.backgroundImage = f ? `url("${f.src}")` : "none";
+              el.style.backgroundPosition = f && f.x0 ? "100% 0" : "0 0";
+            };
+            const shift = (st) => { book.style.transform = st <= 0 ? "translateX(-25%)" : st >= last ? "translateX(25%)" : "translateX(0)"; };
+            const label = (st) => { countEl.innerHTML = st <= 0 ? "<b>Front cover</b>" : st >= last ? "<b>Back cover</b>" : `<b>${pad2(st * 2)}–${pad2(st * 2 + 1)}</b> / ${pad2(tot * 2)}`; };
+            let s = 0;
+            setHalf(L, half(0, "l")); setHalf(R, half(0, "r")); shift(0); label(0);
+            go = (dir) => {
+              if (busy) return;
+              const n = s + dir;
+              if (n < 0 || n > last) { // wrap: jump without a turn
+                s = dir > 0 ? 0 : last; setHalf(L, half(s, "l")); setHalf(R, half(s, "r")); shift(s); label(s); return;
+              }
+              busy = true;
+              const fR = half(dir > 0 ? s : n, "r"), bL = half(dir > 0 ? n : s, "l");
+              pre([pageSrc(0), pageSrc(Math.min(Math.max(n, 1), tot - 1))]).then(() => {
+                paintLeaf(leaf, fR, bL);
+                if (dir > 0) { setHalf(R, half(n, "r")); } else { setHalf(L, half(n, "l")); }
+                shift(n);
+                const shadowEl = (dir > 0 ? R : L).querySelector(".pl-shadow");
+                turnLeaf(leaf, dir > 0 ? 0 : -180, dir > 0 ? -180 : 0, [shadowEl], () => {
+                  if (dir > 0) setHalf(L, half(n, "l")); else setHalf(R, half(n, "r"));
+                  leaf.style.visibility = "hidden"; shadowEl.style.opacity = "0";
+                  s = n; label(s); busy = false;
+                  pre([pageSrc(Math.min(s + 1, tot - 1)), pageSrc(Math.max(s - 1, 1))]);
+                });
+              });
+            };
+          } else {
+            let di = 0;
+            sec.innerHTML = head + `<div class="doc-book"><div class="doc-page doc-under"><img alt="" src="${escapeHtml(pageSrc(0))}"><i class="pl-shadow"></i></div><div class="doc-page doc-top"><img alt="Page 01 of ${pad2(tot)}" src="${escapeHtml(pageSrc(0))}"></div></div>` + ctrls;
+            const bookEl = sec.querySelector(".doc-book");
+            const under = sec.querySelector(".doc-under img"), top = sec.querySelector(".doc-top"), topImg = top.querySelector("img");
+            const shadowEl = sec.querySelector(".doc-under .pl-shadow");
+            const leaf = buildLeaf(); bookEl.appendChild(leaf);
+            const countB = sec.querySelector(".dset-count b");
+            go = (dir) => {
+              if (busy) return;
+              const ni = (di + dir + tot) % tot;
+              busy = true;
+              pre([pageSrc(ni)]).then(() => {
+                const turning = dir > 0 ? pageSrc(di) : pageSrc(ni);
+                paintLeaf(leaf, { src: turning, x0: 0, x1: 1 }, { src: turning, x0: 0, x1: 1, paper: true });
+                under.src = dir > 0 ? pageSrc(ni) : pageSrc(di);
+                top.style.visibility = "hidden";
+                turnLeaf(leaf, dir > 0 ? 0 : -180, dir > 0 ? -180 : 0, [shadowEl], () => {
+                  topImg.src = pageSrc(ni); topImg.alt = `Page ${pad2(ni + 1)} of ${pad2(tot)}`;
+                  top.style.visibility = ""; leaf.style.visibility = "hidden"; shadowEl.style.opacity = "0";
+                  di = ni; countB.textContent = pad2(di + 1); busy = false;
+                });
+              });
+            };
+          }
+          sec.querySelector("[data-doc-prev]").onclick = () => go(-1);
+          sec.querySelector("[data-doc-next]").onclick = () => go(1);
+          const drawingsEl2 = figureEl.parentElement.querySelector(".folio-drawings");
+          const after2 = docAnchor || drawingsEl2 || figureEl;
+          figureEl.parentElement.insertBefore(sec, after2.nextSibling);
+          docAnchor = sec;
+        });
+
+        // Round 68 · interactive 3D mesh screen for The Library of Hidden Arts
+        const oldModel = document.getElementById("folio-screen3d");
+        if (oldModel) oldModel.remove();
+        if (project.id === "library-of-hidden-arts" && figureEl && figureEl.parentElement) {
+          const sec = document.createElement("section");
+          sec.id = "folio-screen3d";
+          sec.className = "folio-screen3d";
+          // Round 75 · floorplans first, then the 3D model
+          const drawingsEl = figureEl.parentElement.querySelector(".folio-drawings");
+          const after = drawingsEl || figureEl;
+          figureEl.parentElement.insertBefore(sec, after.nextSibling);
+          import("./screen3d.js?v=12").then((m) => { if (sec.isConnected) m.mountScreen3D(sec); })
+            .catch(() => { sec.remove(); });
+        }
+
+        // Round 80 · interactive 3D Compose panel for Makers Avenue
+        const oldCompose = document.getElementById("folio-compose3d");
+        if (oldCompose) oldCompose.remove();
+        if (project.id === "makers-avenue" && figureEl && figureEl.parentElement) {
+          const sec = document.createElement("section");
+          sec.id = "folio-compose3d";
+          sec.className = "folio-screen3d folio-compose3d";
+          const drawingsEl = figureEl.parentElement.querySelector(".folio-drawings");
+          const after = drawingsEl || figureEl;
+          figureEl.parentElement.insertBefore(sec, after.nextSibling);
+          import("./compose3d.js?v=11").then((m) => { if (sec.isConnected) m.mountCompose3D(sec); })
+            .catch(() => { sec.remove(); });
+        }
 
         let captionEl = document.getElementById("folio-caption");
         if (!captionEl && thumbsWrap.parentElement) {
@@ -512,6 +747,18 @@
           }
         };
 
+        // Round 67 · tall or square images show whole: contained in the 3:2 frame over a soft blurred fill of themselves
+        if (img && !img.dataset.fitBound) {
+          img.dataset.fitBound = "1";
+          const fit = () => {
+            if (!figureEl || !img.naturalWidth) return;
+            const tall = img.naturalWidth / img.naturalHeight < 1.3;
+            figureEl.classList.toggle("is-fit", tall);
+            figureEl.style.setProperty("--fit-bg", tall ? `url("${img.currentSrc || img.src}")` : "none");
+          };
+          img.addEventListener("load", fit);
+          if (img.complete) fit();
+        }
         const showSlide = (idx) => {
           stopReel();
           currentSlide = (idx + items.length) % items.length;
@@ -548,7 +795,8 @@
               videoEl.playsInline = true;
               figureEl.insertBefore(videoEl, img);
             }
-            videoEl.src = item.src;
+            videoEl.controls = !item.ambient;
+            if (videoEl.getAttribute("src") !== item.src) videoEl.src = item.src;
             videoEl.hidden = false;
             videoEl.style.display = "block";
             videoEl.play().catch(() => {});
@@ -738,7 +986,7 @@
         <div><dt>Location</dt><dd>${escapeHtml(project.location)}</dd></div>
         <div><dt>Scale</dt><dd>${escapeHtml(project.scale)}</dd></div>
         <div><dt>Year</dt><dd>${escapeHtml(project.year)}</dd></div>
-        ${project.externalUrl ? `<div><dt>Link</dt><dd><a href="${escapeHtml(project.externalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-action" style="margin-left:0;">${escapeHtml(project.externalLabel || "View Project →")}</a></dd></div>` : ""}
+        ${project.externalUrl ? `<div class="folio-fact-link"><dt>Link</dt><dd><a href="${escapeHtml(project.externalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-action" style="margin-left:0;">${escapeHtml(project.externalLabel || "View Project →")}</a></dd></div>` : ""}
       `;
 
       syncPerspectiveTabs();
@@ -791,6 +1039,117 @@
       state.activeProjectIndex = (state.activeProjectIndex + delta + total) % total;
       state.activePerspective = "spatial";
       renderFolioProject(data.projects[state.activeProjectIndex]);
+    }
+
+    function runWorksIntro(grid, cards) {
+      // Opening sequence: the first four frames form a square 3D box that spins,
+      // then each face swings out and settles into its place in the gallery.
+      if (!cards[0].animate) return;
+      const rects = cards.map((c) => c.getBoundingClientRect());
+      const g = grid.getBoundingClientRect();
+      const minX = Math.min(...rects.map((r) => r.left)), maxX = Math.max(...rects.map((r) => r.right));
+      const minY = Math.min(...rects.map((r) => r.top)), maxY = Math.max(...rects.map((r) => r.bottom));
+      const introEl = document.querySelector(".page-intro");
+      const introBottom = introEl ? introEl.getBoundingClientRect().bottom : 0;
+      const hh = rects[0].height;
+      const sx = (minX + maxX) / 2, sy = introBottom + 48 + hh * 0.36;
+      const w = rects[0].width;
+      const R = w / 2;
+      grid.style.perspective = "2200px";
+      grid.style.perspectiveOrigin = `${sx - g.left}px ${sy - g.top}px`;
+      const T = (dx, dy, ang, z, sc) => `translate3d(${dx}px, ${dy}px, 0px) rotateY(${ang}deg) translateZ(${z}px) scale(${sc})`;
+      let done = 0;
+      cards.forEach((card, i) => {
+        const r = rects[i];
+        const dx = sx - (r.left + r.width / 2), dy = sy - (r.top + r.height / 2);
+        const base = i * 90;
+        const A = 450;                                   // the box turns 1¼ times
+        const end = base + A;
+        const fix = Math.round(end / 360) * 360 - end;   // last bit of turn so each face lands upright
+        const sine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+        const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const frames = [];
+        const N = 72;
+        // easeInOutBack with a gentle back: a small wind-up, then the box glides to a stop with a soft overshoot
+        const c1 = 0.7, c2 = c1 * 1.525;
+        const back = (x) => (x < 0.5
+          ? (Math.pow(2 * x, 2) * ((c2 + 1) * 2 * x - c2)) / 2
+          : (Math.pow(2 * x - 2, 2) * ((c2 + 1) * (x * 2 - 2) + c2) + 2) / 2);
+        const SPIN_END = 0.5, HOLD_END = 0.63;
+        for (let k = 0; k <= N; k++) {
+          const t = k / N;
+          const spin = t < SPIN_END ? back(t / SPIN_END) : 1;                        // spin, then stop
+          const hold = t < SPIN_END ? 0 : Math.min(1, (t - SPIN_END) / (HOLD_END - SPIN_END));
+          const fly = t < HOLD_END ? 0 : inOut((t - HOLD_END) / (1 - HOLD_END));    // then swing out
+          const grow = Math.min(1, t / 0.18);
+          const ang = base - 40 + (A + 40) * spin + fix * fly;
+          const breathe = 0.012 * Math.sin(Math.PI * hold);                          // tiny float during the pause
+          const sc = (0.6 + 0.1 * sine(grow) + breathe) * (1 - fly) + fly;
+          const lift = -8 * Math.sin(Math.PI * hold) * (1 - fly);
+          frames.push({
+            transform: T(dx * (1 - fly), dy * (1 - fly) + lift, ang, R * (1 - fly), sc),
+            opacity: Math.min(1, t / 0.1),
+            offset: t
+          });
+        }
+        card.style.pointerEvents = "none";
+        card.style.backfaceVisibility = "hidden";
+        card.style.transformStyle = "flat";
+        const anim = card.animate(frames, { duration: 4200, delay: 250, easing: "linear", fill: "backwards" });
+        anim.onfinish = anim.oncancel = () => {
+          card.style.pointerEvents = "";
+          card.style.backfaceVisibility = "";
+          card.style.transformStyle = "";
+          if (++done === cards.length) { grid.style.perspective = ""; grid.style.perspectiveOrigin = ""; }
+        };
+      });
+    }
+
+    function setupWorksMotion(grid) {
+      // Image parallax inside each frame: images drift a few px against the scroll
+      const plates = () => grid.querySelectorAll(".work-card .work-plate img");
+      if (!grid.__parallaxBound) {
+        grid.__parallaxBound = true;
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          if (grid.classList.contains("is-index-mode") || grid.classList.contains("is-list-mode")) return;
+          const vh = window.innerHeight;
+          plates().forEach((img) => {
+            const r = img.parentElement.getBoundingClientRect();
+            if (r.bottom < -100 || r.top > vh + 100) return;
+            const p = ((r.top + r.height / 2) - vh / 2) / vh; // -1..1
+            img.style.setProperty("--par", (p * -10).toFixed(2) + "px");
+          });
+        };
+        window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        window.addEventListener("resize", update);
+        grid.__parallaxUpdate = update;
+      }
+      grid.__parallaxUpdate && grid.__parallaxUpdate();
+
+      // "View" cursor badge that follows the pointer over gallery frames
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || document.getElementById("view-cursor")) return;
+      const badge = document.createElement("div");
+      badge.id = "view-cursor";
+      badge.className = "view-cursor";
+      badge.setAttribute("aria-hidden", "true");
+      badge.innerHTML = "<span>View</span>";
+      document.body.appendChild(badge);
+      let tx = -100, ty = -100, x = -100, y = -100, raf = 0;
+      const loop = () => {
+        x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+        badge.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
+      };
+      document.addEventListener("pointermove", (e) => {
+        tx = e.clientX; ty = e.clientY;
+        const over = e.target.closest && e.target.closest(".works-gallery-section .works-grid:not(.is-index-mode):not(.is-list-mode) .work-card");
+        badge.classList.toggle("is-active", !!over);
+        document.body.classList.toggle("has-view-cursor", !!over);
+        if (!raf) raf = requestAnimationFrame(loop);
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { badge.classList.remove("is-active"); document.body.classList.remove("has-view-cursor"); });
     }
 
     function renderWorks() {
@@ -869,7 +1228,7 @@
         .map(
           (project, idx) => `
             <article
-              class="work-card"
+              class="work-card work-card--v${((idx + Math.floor(idx / 4)) % 4) + 1}"
               style="--enter-delay: ${idx * 40}ms;"
               data-project-id="${escapeHtml(project.id)}"
               data-filter="${escapeHtml(project.filterGroup)}"
@@ -877,12 +1236,26 @@
               role="button"
               aria-label="Open ${escapeHtml(project.title)} dossier"
             >
+              <div class="work-bar" aria-hidden="true">
+                <span class="work-bar-index">${String(idx + 1).padStart(2, "0")}</span>
+                <span class="work-bar-label">${escapeHtml((project.discipline || "").split("·")[0].trim())}</span>
+                <span class="work-bar-year">${escapeHtml(project.year)}</span>
+              </div>
               <figure class="work-plate">
-                <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy">
+                <img src="${escapeHtml(project.cardImage || project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy">
               </figure>
               <div class="work-meta">
+                <span class="work-kicker">${escapeHtml((project.discipline || "").split("·")[0].trim())}</span>
                 <h2 class="work-title">${escapeHtml(project.title)}</h2>
+                <span class="work-place">${escapeHtml(project.location || "")}</span>
+                <p class="work-blurb">${escapeHtml(project.storyLine || "")}</p>
+                <dl class="work-facts">
+                  <div><dt>Location</dt><dd>${escapeHtml(project.location || "")}</dd></div>
+                  <div><dt>Year</dt><dd>${escapeHtml(project.year)}</dd></div>
+                  <div><dt>Scope</dt><dd>${escapeHtml(project.scale || "")}</dd></div>
+                </dl>
                 <div class="work-story-row" style="margin:0; gap:10px;">
+                  <span class="work-cta">View project</span>
                   <span class="work-year">${escapeHtml(project.year)}</span>
                   <span class="work-arrow" aria-hidden="true">→</span>
                 </div>
@@ -892,7 +1265,57 @@
         )
         .join("");
 
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const cards = Array.from(grid.querySelectorAll(".work-card"));
+        const revealObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const card = entry.target;
+            const col = cards.indexOf(card) % 4;
+            card.style.setProperty("--rd", `${col * 110}ms`);
+            card.classList.add("is-revealing", "is-seen");
+            card.classList.remove("is-pending");
+            setTimeout(() => { card.classList.remove("is-revealing"); card.style.removeProperty("--rd"); }, 2000 + col * 110);
+            revealObs.unobserve(card);
+          });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+        const introCards = !grid.__introDone ? cards.slice(0, 4) : [];
+        grid.__introDone = true;
+        cards.forEach((card) => {
+          if (introCards.includes(card)) { card.classList.add("is-seen"); return; }
+          card.classList.add("is-pending"); revealObs.observe(card);
+        });
+        if (introCards.length === 4) runWorksIntro(grid, introCards);
+        setupWorksMotion(grid);
+      }
+
+      const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       grid.querySelectorAll(".work-card").forEach((card) => {
+        if (canTilt) {
+          let raf = 0;
+          card.addEventListener("pointermove", (event) => {
+            if (grid.classList.contains("is-index-mode") || grid.classList.contains("is-list-mode")) return;
+            const r = card.getBoundingClientRect();
+            const x = (event.clientX - r.left) / r.width;
+            const y = (event.clientY - r.top) / r.height;
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              card.style.setProperty("--tilt-x", ((0.5 - y) * 2.4).toFixed(2) + "deg");
+              card.style.setProperty("--tilt-y", ((x - 0.5) * 3.2).toFixed(2) + "deg");
+              card.style.setProperty("--glare-x", (x * 100).toFixed(1) + "%");
+              card.style.setProperty("--glare-y", (y * 100).toFixed(1) + "%");
+              card.style.setProperty("--shift-x", ((x - 0.5) * -6).toFixed(1) + "px");
+              card.style.setProperty("--shift-y", ((y - 0.5) * -6).toFixed(1) + "px");
+              card.classList.add("is-tilting");
+            });
+          });
+          card.addEventListener("pointerleave", () => {
+            cancelAnimationFrame(raf);
+            card.classList.remove("is-tilting");
+            ["--tilt-x", "--tilt-y", "--shift-x", "--shift-y"].forEach((v) => card.style.removeProperty(v));
+          });
+        }
         const open = () => openFolioById(card.dataset.projectId, card);
         card.addEventListener("click", open);
         card.addEventListener("keydown", (event) => {
@@ -1234,4 +1657,66 @@
   else if (page === "contact") initContactPage();
 
   initScrollChoreography();
+})();
+
+/* Round 33 · quick-add chips drop a starter line into the brief */
+(function () {
+  const ta = document.getElementById("scope-custom-note");
+  if (!ta) return;
+  document.querySelectorAll(".brief-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const add = chip.dataset.add || "";
+      const v = ta.value.replace(/\s+$/, "");
+      ta.value = (v ? v + "\n" : "") + add;
+      chip.classList.add("is-used");
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+})();
+
+/* Round 34 · start the receipt printing when its column comes into view */
+(function () {
+  const pr = document.getElementById("receipt-printer");
+  if (!pr) return;
+  const card = pr.querySelector(".receipt-card");
+  const feed = pr.querySelector(".receipt-feed");
+  if (feed && !feed.querySelector(".receipt-roll")) { const r = document.createElement("span"); r.className = "receipt-roll"; r.setAttribute("aria-hidden", "true"); feed.appendChild(r); }
+  const roll = () => pr.querySelector(".receipt-roll");
+  const go = () => {
+    if (pr.classList.contains("is-printing")) return;
+    pr.classList.add("is-printing");
+    const r = roll(); if (!card || !r) return;
+    const DUR = 2400, DELAY = 600, R0 = 58, R1 = 28;
+    const ease = (t) => 1 - Math.pow(1 - t, 3) * (1 - 0.35 * t);
+    let t0 = null;
+    const frame = (now) => {
+      if (t0 === null) t0 = now + DELAY;
+      const t = Math.min(1, Math.max(0, (now - t0) / DUR));
+      const e = ease(t);
+      const H = card.offsetHeight;
+      const y = e * H;                        // where the paper currently ends
+      const rh = R0 + (R1 - R0) * e;          // roll gets thinner as paper comes off it
+      card.style.clipPath = `inset(-20px -80px ${Math.max(0, H - y)}px -80px)`;
+      r.style.height = rh + "px";
+      r.style.transform = `translateY(${y - rh / 2}px)`;
+      if (t < 1) requestAnimationFrame(frame);
+      else { card.style.clipPath = ""; pr.classList.add("is-unrolled"); }
+    };
+    requestAnimationFrame(frame);
+  };
+  if (!("IntersectionObserver" in window)) return go();
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold: 0.1 });
+  io.observe(pr);
+})();
+
+/* Round 49 · Works intro states the live project total */
+(function () {
+  const el = document.getElementById("works-project-count");
+  const data = window.PORTFOLIO_DATA || window.portfolioData;
+  if (!el || !data || !Array.isArray(data.projects)) return;
+  const words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+  const n = data.projects.length;
+  el.textContent = words[n] || String(n);
 })();

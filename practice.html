@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="css/styles.css?v=35">
+  <link rel="stylesheet" href="css/styles.css?v=190">
   <script>try{if(sessionStorage.getItem("arriving-room"))document.documentElement.classList.add("curtain-wait");}catch(e){}</script>
 </head>
 <body data-page="practice">
@@ -63,8 +63,8 @@
         <div>
           <p class="eyebrow hero-enter" style="--d: 40ms;">Practice</p>
           <h1 class="page-title">
-            <span class="line-mask"><span class="line-inner" style="--d: 100ms;">Two majors.</span></span>
-            <span class="line-mask"><span class="line-inner" style="--d: 180ms;">One parallel process.</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d: 100ms;">Spatial design,</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d: 180ms;">informed by communication.</span></span>
           </h1>
           <p class="page-lead hero-enter" style="--d: 260ms;" data-bind="practice.lead"></p>
         </div>
@@ -126,10 +126,10 @@
       <div class="container">
         <div class="ledger-grid reveal">
           <div class="ledger-col">
-            <span class="mono-label">Graduate</span>
+            <span class="mono-label">Education</span>
             <h2 class="ledger-heading" data-bind="practice.education.degree"></h2>
             <p class="ledger-emphasis" data-bind="practice.education.majors"></p>
-            <p class="ledger-meta" data-bind="practice.education.institution"></p>
+            <p class="ledger-meta ledger-meta--split"><span data-bind="practice.education.institution"></span><span class="ledger-meta-short" data-bind="practice.education.institutionShort"></span></p>
             <p class="ledger-thesis">
               Design Philosophy: <em data-bind="practice.education.thesisTitle"></em>
             </p>
@@ -137,7 +137,7 @@
 
           <div class="ledger-col">
             <span class="mono-label">Spatial &amp; Interior</span>
-            <ul class="plain-list" id="spatial-skills"></ul>
+            <p class="ledger-statement">The designs are tailored to the users of the space. The conceptual elements are a reflection of personalities, interests and routines that work together to influence an experience. Each project begins with how it will be used, then develops through plans, sections and models down to the detail of material and finish.</p>
           </div>
 
           <div class="ledger-col">
@@ -174,7 +174,7 @@
     </div>
   </footer>
 
-  <script src="js/portfolio-data.js?v=35" defer></script>
-  <script src="js/main.js?v=35" defer></script>
+  <script src="js/portfolio-data.js?v=190" defer></script>
+  <script src="js/main.js?v=190" defer></script>
 </body>
 </html>
