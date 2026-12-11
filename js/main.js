@@ -504,6 +504,8 @@
         if (oldDiptych) oldDiptych.remove();
         const oldManual = figureEl.querySelector(".folio-manual");
         if (oldManual) oldManual.remove();
+        const oldStage = figureEl.querySelector(".folio-stage");
+        if (oldStage) oldStage.remove();
       }
       img.src = project.image;
       img.alt = project.imageAlt;
@@ -527,7 +529,7 @@
           const pad = (n) => String(n).padStart(2, "0");
           block.innerHTML = `<div class="dset-head"><span class="mono-label">${escapeHtml(project.drawingsLabel || "Floorplans & Drawings")}</span><span class="dset-count"><b>01</b> / ${pad(drawingItems.length)}</span></div>` +
             `<div class="dset-stage"><img class="dset-main" src="${escapeHtml(drawingItems[0].src)}" alt="${escapeHtml(drawingItems[0].alt || "")}"></div>` +
-            `<div class="dset-index" style="--n:${Math.max(4, Math.min(drawingItems.length, 6))}">` +
+            `<div class="dset-index" style="--n:${Math.max(2, Math.min(drawingItems.length, 6))}">` +
             drawingItems.map((d, i) => `<button type="button" class="dset-tile${i === 0 ? " is-active" : ""}" data-i="${i}" aria-label="Show drawing ${i + 1}"><img src="${escapeHtml(d.src)}" alt=""><span>${pad(i + 1)}${d.label ? ` · ${escapeHtml(d.label)}` : ""}</span></button>`).join("") +
             `</div>`;
           figureEl.parentElement.insertBefore(block, figureEl.nextSibling);
@@ -767,6 +769,8 @@
           let videoEl = figureEl ? figureEl.querySelector(".folio-video") : null;
           let diptychEl = figureEl ? figureEl.querySelector(".folio-diptych") : null;
           let manualEl = figureEl ? figureEl.querySelector(".folio-manual") : null;
+          let stageEl = figureEl ? figureEl.querySelector(".folio-stage") : null;
+          if (stageEl) { stageEl.hidden = true; stageEl.style.display = "none"; }
           if (videoEl) {
             videoEl.pause();
             videoEl.hidden = true;
@@ -891,6 +895,33 @@
             renderPdfPage();
             manualEl.hidden = false;
             manualEl.style.display = "block";
+          } else if (item.type === "stage" && figureEl) {
+            // Round 89 · staged slides: Babylon's construction lines draw in; Compose drawings sway on hover
+            img.hidden = true;
+            img.style.display = "none";
+            if (!stageEl) {
+              stageEl = document.createElement("div");
+              stageEl.className = "folio-stage";
+              figureEl.insertBefore(stageEl, img);
+            }
+            stageEl.className = `folio-stage is-${item.stage}`;
+            if (item.stage === "grid") {
+              const [vw, vh] = item.vb;
+              const ln = [
+                ...item.h.map((l, i) => `<line x1="${l[1]}" y1="${l[0]}" x2="${l[2]}" y2="${l[0]}" style="--d:${(0.25 + i * 0.12).toFixed(2)}s;--len:${l[2] - l[1]}"/>`),
+                ...item.v.map((l, i) => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[0]}" y2="${l[2]}" style="--d:${(0.55 + i * 0.12).toFixed(2)}s;--len:${l[2] - l[1]}"/>`)
+              ].join("");
+              stageEl.innerHTML = `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${item.alt || ""}"><image href="${item.base}" width="${vw}" height="${vh}"/><g class="gr-lines">${ln}</g></svg>`;
+              // restart the draw-in every time the slide is shown
+              stageEl.classList.remove("is-drawn");
+              void stageEl.offsetWidth;
+              requestAnimationFrame(() => stageEl.classList.add("is-drawn"));
+            } else {
+              stageEl.innerHTML = item.parts.map((pt, i) => `<img class="st-part" src="${pt.src}" alt="" style="left:${pt.x}%;top:${pt.y}%;width:${pt.w}%;--i:${i}">`).join("");
+              stageEl.setAttribute("aria-label", item.alt || "");
+            }
+            stageEl.hidden = false;
+            stageEl.style.display = "block";
           } else if (item.type === "diptych" && item.src2 && figureEl) {
             img.hidden = true;
             img.style.display = "none";

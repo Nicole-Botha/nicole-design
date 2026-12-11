@@ -127,9 +127,9 @@ window.PORTFOLIO_DATA = {
           "alt": "Brushed brass tubular frame, diamond-mesh grid, and glowing orb pendant light detail"
         },
         {
-          "src": "assets/images/hidden-arts/hidden-arts-masterplan-nat.png",
+          "src": "assets/images/hidden-arts/hidden-arts-masterplan-map.png",
           "kind": "drawing",
-          "alt": "Masterplan, Nuffield Lane to 302 Broadway, 1:200"
+          "alt": "Tāmaki Makaurau location map beside the masterplan, Nuffield Lane to 302 Broadway, 1:200"
         },
         {
           "src": "assets/images/hidden-arts/hidden-arts-floorplan-lane-nat.png",
@@ -205,19 +205,19 @@ window.PORTFOLIO_DATA = {
           "alt": "Risk play and interactive blocks perspective"
         },
         {
-          "src": "assets/images/extracted/makers-compose-play.jpg",
-          "alt": "Compose panels folded into a climbing wall with a cargo net in the garden"
+          "src": "assets/images/extracted/makers-garden-play.jpg",
+          "alt": "Garden play perspective with looping timber tracks, sensory pads and a climbing dome"
         },
         {
-          "src": "assets/images/extracted/makers-compose-den-fit.jpg",
-          "alt": "Compose panels linked into a play den with a canopy, soft floor and toy shelf"
+          "src": "assets/images/extracted/makers-compose-play.jpg",
+          "alt": "Compose panels folded into a climbing wall with a cargo net in the garden"
         },
         {
           "src": "assets/images/extracted/makers-playroom.png",
           "alt": "Play Room indoor Compose wall"
         },
         {
-          "src": "assets/images/extracted/makers-creative-lane.png",
+          "src": "assets/images/extracted/makers-creative-lane-lit.jpg",
           "alt": "Creative Lane nap-time divider panels"
         },
         {
@@ -231,15 +231,19 @@ window.PORTFOLIO_DATA = {
           "alt": "Architectural Section BB"
         },
         {
-          "src": "assets/images/extracted/makers-compose-detail.png",
-          "alt": "Compose steel framing, timber, and rubber bushings detail"
+          "src": "assets/images/extracted/makers-compose-assembly.jpg",
+          "alt": "Assembly views and joinery detail: steel framing, treated timber and rubber bushings"
+        },
+        {
+          "src": "assets/images/extracted/makers-compose-structure.jpg",
+          "alt": "Play structure line drawings: front elevation and side perspective"
         },
         {
           "src": "assets/images/extracted/makers-compose-panel.png",
           "alt": "Compose physical panel and colourway swatches"
         },
         {
-          "src": "assets/images/extracted/makers-compose-3d.png",
+          "src": "assets/images/extracted/makers-compose-3d-pair.jpg",
           "alt": "Compose 3D modular joinery render"
         }
       ],
@@ -1027,7 +1031,13 @@ window.PORTFOLIO_DATA = {
       "imageAlt": "Babylon architectural grid construction",
       "gallery": [
         {
+          "type": "stage",
+          "stage": "grid",
           "src": "assets/images/extracted/babylon-grid.png",
+          "base": "assets/images/extracted/babylon-letters.png",
+          "vb": [1600, 1200],
+          "h": [[295,372,1232],[370,372,1232],[442,372,1232],[768,372,1232],[842,372,1232],[914,372,1232]],
+          "v": [[527,175,987],[620,175,987],[951,175,987],[1064,175,987]],
           "alt": "Babylon architectural grid construction"
         },
         {
@@ -1218,7 +1228,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           "type": "mp4",
-          "src": "assets/images/church-hopper/church-hopper-light4.mp4",
+          "src": "assets/images/church-hopper/church-hopper-light5.mp4",
           "thumb": "assets/images/church-hopper/church-hopper-logo-frame.png",
           "ambient": true,
           "alt": "Church Hopper emblem: a spark of light traces the path and hops over the roof"
@@ -1468,7 +1478,9 @@ window.PORTFOLIO_DATA = {
       }
     ],
     "involvement": [
-      "AUT FSAE · Executive Member, Operations Manager"
+      "AUT FSAE · Executive Member, Operations Manager",
+      "AUT Start-Up Club · Executive Communications & Marketing",
+      "IEEE Student Branch · Executive Communications & Marketing"
     ],
     "spatialSkills": [
       "Spatial Planning & Interior Visualization",
